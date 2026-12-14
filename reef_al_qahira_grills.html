@@ -1,0 +1,2445 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مشويات ريف القاهرة | Reef Al Qahira Grills — حائل</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg-primary: #FAF6EE;
+      --bg-secondary: #F2EBD9;
+      --bg-surface: #FFFFFF;
+      --bg-charcoal: #1C1917;
+      --text-primary: #1E1A17;
+      --text-secondary: #57504A;
+      --brand-crimson: #B91C1C;
+      --brand-crimson-hover: #991B1B;
+      --brand-emerald: #15803D;
+      --brand-saffron: #D97706;
+      --border-subtle: #E2D9C8;
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: 'IBM Plex Sans Arabic', sans-serif;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+    }
+
+    html[dir="ltr"] body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    .font-heritage-ar {
+      font-family: 'Amiri', serif;
+    }
+
+    .font-ruqaa {
+      font-family: 'Aref Ruqaa', serif;
+    }
+
+    .font-heritage-en {
+      font-family: 'Fraunces', serif;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .heritage-diamond-divider {
+      width: 100%;
+      height: 8px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='8' viewBox='0 0 32 8'%3E%3Cpolygon points='8,0 12,4 8,8 4,4' fill='%23B91C1C'/%3E%3Cpolygon points='24,0 28,4 24,8 20,4' fill='%2315803D'/%3E%3C/svg%3E");
+      background-repeat: repeat-x;
+      background-position: center;
+    }
+
+    @keyframes emberBreath {
+      0%, 100% { transform: scale(1); opacity: 0.22; }
+      50% { transform: scale(1.08); opacity: 0.34; }
+    }
+
+    .animate-ember {
+      animation: emberBreath 14s ease-in-out infinite;
+    }
+
+    @keyframes heroReveal {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .animate-hero-1 { animation: heroReveal 0.6s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .animate-hero-2 { animation: heroReveal 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both; }
+    .animate-hero-3 { animation: heroReveal 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both; }
+
+    /* Smooth viewport fade-in / fade-out element */
+    .fade-item {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.5s ease-out, transform 0.5s ease-out;
+      will-change: opacity, transform;
+    }
+
+    .fade-item.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .animate-ember, .animate-hero-1, .animate-hero-2, .animate-hero-3 {
+        animation: none !important;
+      }
+      .fade-item {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-[#FAF6EE] text-[#1E1A17] selection:bg-[#B91C1C] selection:text-white">
+  <!-- Sticky Navigation Header & Heritage Diamond Border -->
+  <header class="sticky top-0 z-40 bg-[#FAF6EE]/95 backdrop-blur-sm border-b border-[#E2D9C8]">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 min-h-16 sm:h-24 py-2 flex items-center justify-between gap-2">
+      <!-- Brand Logo Slot (اللوجو.png) + Title + Live Riyadh Status Badge -->
+      <div class="flex items-center gap-2 sm:gap-3.5 min-w-0">
+        <a href="#hero" class="flex items-center gap-2 sm:gap-3 text-start min-w-0 group">
+          <div class="w-11 h-11 sm:w-20 sm:h-20 rounded-xl sm:rounded-2xl bg-[#1C1917] border border-[#E2D9C8] overflow-hidden shrink-0 flex items-center justify-center">
+            <img
+              src="اللوجو.png"
+              alt="مشويات ريف القاهرة — Reef Al Qahira Grills"
+              class="w-full h-full object-contain"
+            />
+          </div>
+          <div class="flex flex-col min-w-0">
+            <span id="brandName" class="text-sm sm:text-2xl font-bold text-[#1E1A17] truncate font-heritage-ar group-hover:text-[#B91C1C] transition-colors">
+              مشويات ريف القاهرة
+            </span>
+            <span id="brandSlogan" class="text-[11px] text-[#57504A] truncate hidden sm:block">
+              طعم بلدي لكل الناس
+            </span>
+          </div>
+        </a>
+
+        <div
+          id="statusBadgeDesktop"
+          class="hidden xl:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold border tabular-nums shrink-0 bg-[#15803D]/10 text-[#15803D] border-[#15803D]/30"
+        >
+          <span id="statusDotDesktop" class="w-2 h-2 rounded-full bg-[#15803D] animate-pulse"></span>
+          <span id="statusTextDesktop">مفتوح الآن • يغلق 2:30 ص</span>
+        </div>
+      </div>
+
+      <!-- Center Navigation Links -->
+      <nav class="hidden lg:flex items-center gap-6 text-xs sm:text-sm font-bold text-[#1E1A17]">
+        <a href="#hero" class="hover:text-[#B91C1C] transition-colors" data-i18n="navHome">الرئيسية</a>
+        <a href="#menu" class="hover:text-[#B91C1C] transition-colors" data-i18n="navMenu">المنيو</a>
+        <a href="#amenities" class="hover:text-[#B91C1C] transition-colors" data-i18n="navAmenities">الخدمات والوصول</a>
+        <a href="#location" class="hover:text-[#B91C1C] transition-colors" data-i18n="navLocation">عروض الولائم وموقعنا</a>
+      </nav>
+
+      <!-- Action Controls -->
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <button
+          type="button"
+          id="langToggleBtn"
+          class="px-2 sm:px-2.5 py-2 rounded-xl border border-[#E2D9C8] bg-white hover:border-[#1E1A17] text-[11px] sm:text-xs font-bold text-[#1E1A17] inline-flex items-center gap-1"
+        >
+          <svg class="w-3.5 h-3.5 text-[#B91C1C] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <circle cx="12" cy="12" r="10" />
+            <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+          </svg>
+          <span id="langToggleLabel">EN</span>
+        </button>
+
+        <button
+          type="button"
+          id="openAuthBtn"
+          aria-label="حسابي"
+          class="p-2 sm:px-3 sm:py-2 rounded-xl border border-[#E2D9C8] bg-white hover:border-[#1E1A17] text-xs font-bold text-[#1E1A17] inline-flex items-center gap-1.5"
+        >
+          <svg class="w-4 h-4 sm:w-3.5 sm:h-3.5 text-[#57504A]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+            <circle cx="12" cy="7" r="4" />
+          </svg>
+          <span id="accountBtnLabel" class="hidden md:inline">حسابي</span>
+        </button>
+
+        <button
+          type="button"
+          id="openReservationBtn"
+          class="hidden sm:inline-flex px-3.5 py-2 rounded-xl bg-[#1C1917] hover:bg-[#332e2b] text-white text-xs font-bold items-center gap-1.5"
+        >
+          <svg class="w-3.5 h-3.5 text-[#D97706]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+            <line x1="16" y1="2" x2="16" y2="6" />
+            <line x1="8" y1="2" x2="8" y2="6" />
+            <line x1="3" y1="10" x2="21" y2="10" />
+          </svg>
+          <span data-i18n="bookTable">احجز طاولة</span>
+        </button>
+
+        <button
+          type="button"
+          id="openCartBtn"
+          class="px-2.5 sm:px-3.5 py-2 rounded-xl bg-[#B91C1C] hover:bg-[#991B1B] text-white text-xs font-bold inline-flex items-center gap-1.5 sm:gap-2 tabular-nums"
+        >
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <path d="M16 10a4 4 0 0 1-8 0" />
+          </svg>
+          <span class="hidden xs:inline sm:inline" data-i18n="cart">السلة</span>
+          <span id="cartCountBadge" class="px-1.5 py-0.5 rounded-full bg-white text-[#B91C1C] text-[11px] font-extrabold">
+            1
+          </span>
+        </button>
+      </div>
+    </div>
+    <div class="heritage-diamond-divider" aria-hidden="true"></div>
+  </header>
+
+  <!-- Asymmetric Split-Screen Hero Section -->
+  <section id="hero" class="relative overflow-hidden py-8 sm:py-16 lg:py-20 bg-[#FAF6EE]">
+    <div
+      class="pointer-events-none absolute -top-20 end-1/4 w-96 h-96 rounded-full bg-[#B91C1C]/20 blur-3xl animate-ember"
+      aria-hidden="true"
+    ></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center text-start">
+      <div class="lg:col-span-7 space-y-4 sm:space-y-5">
+        <div class="animate-hero-1 flex flex-wrap items-center gap-2">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F2EBD9] border border-[#E2D9C8] text-xs font-bold text-[#1E1A17]">
+            <svg class="w-3.5 h-3.5 text-[#B91C1C]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+              <circle cx="12" cy="10" r="3" />
+            </svg>
+            <span data-i18n="districtBadge">حي العزيزية • حائل</span>
+          </span>
+
+          <span
+            id="statusBadgeMobile"
+            class="inline-flex xl:hidden items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold border tabular-nums bg-[#15803D]/10 text-[#15803D] border-[#15803D]/30"
+          >
+            <span id="statusDotMobile" class="w-2 h-2 rounded-full bg-[#15803D]"></span>
+            <span id="statusTextMobile">مفتوح الآن • يغلق 2:30 ص</span>
+          </span>
+        </div>
+
+        <h1 id="heroTitle" class="animate-hero-2 text-2xl sm:text-5xl lg:text-6xl font-bold text-[#1E1A17] leading-[1.25] font-ruqaa">
+          مشويات ريف القاهرة
+          <span id="heroSlogan" class="block text-lg sm:text-3xl text-[#B91C1C] mt-1.5 font-heritage-ar">
+            طعم بلدي لكل الناس
+          </span>
+        </h1>
+
+        <p id="heroSubSlogan" class="animate-hero-2 text-xs sm:text-base text-[#57504A] max-w-2xl leading-relaxed">
+          أصالة المشويات المصرية على الفحم الطبيعي والطواجن الفلاحي في قلب حائل
+        </p>
+
+        <div class="animate-hero-3 grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-3 pt-1">
+          <a
+            href="#menu"
+            class="w-full px-4 py-3 rounded-xl bg-[#B91C1C] hover:bg-[#991B1B] text-white text-xs sm:text-sm font-bold inline-flex items-center justify-center gap-2 transition-colors"
+          >
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z" />
+            </svg>
+            <span data-i18n="orderFromMenu">اطلب من المنيو الآن</span>
+          </a>
+
+          <a
+            id="heroWhatsAppBtn"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="w-full px-4 py-3 rounded-xl bg-[#15803D] hover:bg-[#166534] text-white text-xs sm:text-sm font-bold inline-flex items-center justify-center gap-2 transition-colors"
+          >
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+            </svg>
+            <span data-i18n="quickWhatsApp">طلب سريع عبر واتساب</span>
+          </a>
+
+          <button
+            type="button"
+            id="heroBookBtn"
+            class="w-full px-4 py-3 rounded-xl bg-white hover:bg-[#F2EBD9] text-[#1E1A17] border border-[#E2D9C8] text-xs sm:text-sm font-bold inline-flex items-center justify-center gap-2 transition-colors"
+          >
+            <svg class="w-4 h-4 text-[#B91C1C] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+              <line x1="16" y1="2" x2="16" y2="6" />
+              <line x1="8" y1="2" x2="8" y2="6" />
+              <line x1="3" y1="10" x2="21" y2="10" />
+            </svg>
+            <span data-i18n="reserveTable">احجز طاولة</span>
+          </button>
+        </div>
+
+        <div class="animate-hero-3 pt-2 flex flex-col sm:flex-row sm:flex-wrap items-start sm:items-center gap-x-6 gap-y-2 text-xs text-[#57504A] tabular-nums">
+          <span class="inline-flex items-center gap-1.5">
+            <svg class="w-3.5 h-3.5 text-[#15803D] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <circle cx="12" cy="12" r="10" />
+              <polyline points="12 6 12 12 16 14" />
+            </svg>
+            <span id="heroHoursText">10:00 صباحاً – 2:30 صباحاً يومياً</span>
+          </span>
+          <span class="inline-flex items-center gap-1.5">
+            <svg class="w-3.5 h-3.5 text-[#D97706] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+              <polyline points="9 12 11 14 15 10" />
+            </svg>
+            <span data-i18n="vatNoteShort">الأسعار شاملة ضريبة القيمة المضافة 15%</span>
+          </span>
+        </div>
+      </div>
+
+      <!-- Right / End Visual Platter Frame -->
+      <div class="lg:col-span-5">
+        <div class="fade-item animate-hero-3 bg-white border border-[#E2D9C8] rounded-2xl p-3 sm:p-4">
+          <div class="relative w-full h-52 sm:h-72 rounded-xl overflow-hidden bg-[#F2EBD9]">
+            <img
+              id="heroDishImage"
+              alt="مشويات ريف القاهرة"
+              class="w-full h-full object-cover object-center block"
+            />
+          </div>
+          <div class="pt-3.5 sm:pt-4 px-1 flex items-center justify-between gap-3">
+            <div class="min-w-0">
+              <div class="text-[11px] sm:text-xs font-bold text-[#B91C1C]" data-i18n="heroFavoriteTag">الأكثر طلباً في حائل</div>
+              <div class="text-sm sm:text-base font-bold text-[#1E1A17] truncate" data-i18n="heroDishTitle">مشكل مشويات ريف القاهرة</div>
+            </div>
+            <div class="text-end tabular-nums shrink-0">
+              <div class="text-[11px] sm:text-xs text-[#57504A]" data-i18n="fromLabel">يبدأ من</div>
+              <div class="text-base sm:text-lg font-extrabold text-[#1E1A17]">
+                35 <span class="text-xs font-bold" data-i18n="sarUnit">ر.س</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Accessibility & Service Trust Strip -->
+  <section id="amenities" class="py-10 bg-[#F2EBD9] border-y border-[#E2D9C8] text-start">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div class="fade-item bg-white border border-[#E2D9C8] rounded-2xl p-5 space-y-2.5">
+          <div class="flex items-center gap-2 text-[#B91C1C] font-bold text-sm">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <circle cx="12" cy="12" r="10" />
+              <circle cx="12" cy="8" r="1" />
+              <path d="M9 12h6M12 12v7M9 19l3-3 3 3" />
+            </svg>
+            <span data-i18n="accessTitle">إمكانية الوصول الكاملة</span>
+          </div>
+          <p class="text-xs sm:text-sm text-[#57504A] leading-relaxed" data-i18n="accessDesc">
+            موقف سيارات مهيأ للكراسي المتحركة، مدخل مهيأ، جلسات مهيأة، ودورة مياه مهيأة لراحة جميع ضيوفنا.
+          </p>
+        </div>
+
+        <div class="fade-item bg-white border border-[#E2D9C8] rounded-2xl p-5 space-y-2.5">
+          <div class="flex items-center gap-2 text-[#15803D] font-bold text-sm">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <rect x="1" y="3" width="15" height="13" />
+              <polygon points="16 8 20 8 23 11 23 16 16 16 16 8" />
+              <circle cx="5.5" cy="18.5" r="2.5" />
+              <circle cx="18.5" cy="18.5" r="2.5" />
+            </svg>
+            <span data-i18n="serviceTitle">خيارات خدمة متنوعة</span>
+          </div>
+          <p class="text-xs sm:text-sm text-[#57504A] leading-relaxed" data-i18n="serviceDesc">
+            جلسات داخلية وعائلات، استلام سفري، توصيل مباشر، توصيل بدون تلامس، وخدمة الطلب عبر هنقرستيشن.
+          </p>
+        </div>
+
+        <div class="fade-item bg-white border border-[#E2D9C8] rounded-2xl p-5 space-y-2.5">
+          <div class="flex items-center gap-2 text-[#D97706] font-bold text-sm">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+              <circle cx="9" cy="7" r="4" />
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+              <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+            </svg>
+            <span data-i18n="popularTitle">مشهور للغداء والعشاء والولائم</span>
+          </div>
+          <p class="text-xs sm:text-sm text-[#57504A] leading-relaxed" data-i18n="popularDesc">
+            وجهة مثالية للغداء والعشاء والوجبات الفردية وولائم العائلات والمناسبات في حائل.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Menu Explorer & Live Portion Pricing -->
+  <section id="menu" class="py-12 sm:py-16 bg-[#FAF6EE] text-start">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+      <div class="space-y-2">
+        <div class="heritage-diamond-divider mb-3" aria-hidden="true"></div>
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div>
+            <span class="text-xs font-bold text-[#B91C1C]" data-i18n="menuEyebrow">منيو ريف القاهرة الكامل</span>
+            <h2 id="menuHeading" class="text-2xl sm:text-4xl font-bold text-[#1E1A17] mt-1 font-heritage-ar" data-i18n="menuHeading">
+              اختر صنفك وحجم الحصة أو الوزن
+            </h2>
+          </div>
+          <p class="text-xs sm:text-sm text-[#57504A]" data-i18n="vatNoteFull">
+            الأسعار بالريال السعودي (ر.س) وشاملة ضريبة القيمة المضافة 15%.
+          </p>
+        </div>
+      </div>
+
+      <!-- Search & Quick Filters Bar -->
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 bg-white border border-[#E2D9C8] rounded-2xl p-4">
+        <div class="relative flex-1">
+          <svg class="w-4 h-4 text-[#57504A] absolute top-1/2 -translate-y-1/2 start-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <circle cx="11" cy="11" r="8" />
+            <line x1="21" y1="21" x2="16.65" y2="16.65" />
+          </svg>
+          <input
+            type="text"
+            id="menuSearchInput"
+            placeholder="ابحث عن مشكل مشويات، كفتة، حمام محشي، طواجن، كشري..."
+            class="w-full ps-10 pe-4 py-2.5 rounded-xl bg-[#FAF6EE] border border-[#E2D9C8] text-sm focus:outline-none focus:border-[#B91C1C]"
+          />
+        </div>
+
+        <div id="quickFilterBar" class="flex flex-wrap items-center gap-2 text-xs font-bold">
+          <button type="button" data-qfilter="all" class="qfilter-btn px-3 py-2 rounded-xl border bg-[#1C1917] text-white border-[#1C1917]" data-i18n="qfAll">الكل</button>
+          <button type="button" data-qfilter="bestseller" class="qfilter-btn px-3 py-2 rounded-xl border bg-[#FAF6EE] text-[#1E1A17] border-[#E2D9C8] hover:border-[#1E1A17]" data-i18n="qfBest">الأكثر طلباً</button>
+          <button type="button" data-qfilter="family" class="qfilter-btn px-3 py-2 rounded-xl border bg-[#FAF6EE] text-[#1E1A17] border-[#E2D9C8] hover:border-[#1E1A17]" data-i18n="qfFamily">مناسب للعائلات</button>
+          <button type="button" data-qfilter="solo" class="qfilter-btn px-3 py-2 rounded-xl border bg-[#FAF6EE] text-[#1E1A17] border-[#E2D9C8] hover:border-[#1E1A17]" data-i18n="qfSolo">وجبات فردية</button>
+        </div>
+      </div>
+
+      <!-- Category Tabs -->
+      <div id="categoryTabsBar" class="flex items-center gap-2 overflow-x-auto pb-2"></div>
+
+      <!-- Menu Grid -->
+      <div id="menuGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </div>
+  </section>
+
+  <!-- Location, Contact Hub, Banquets & Footer -->
+  <section id="location" class="py-12 sm:py-16 bg-[#F2EBD9] border-t border-[#E2D9C8] text-start">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+      <div class="fade-item flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <span class="text-xs font-bold text-[#B91C1C] tracking-wide" data-i18n="locEyebrow">الموقع والتواصل والولائم</span>
+          <h2 id="locHeading" class="text-2xl sm:text-3xl font-bold text-[#1E1A17] mt-1 font-heritage-ar" data-i18n="locHeading">
+            تفضل بزيارتنا في حي العزيزية — حائل
+          </h2>
+          <p class="text-xs sm:text-sm text-[#57504A] mt-1" data-i18n="vatNoteFull">
+            الأسعار بالريال السعودي (ر.س) وشاملة ضريبة القيمة المضافة 15%.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap gap-2.5">
+          <a
+            href="tel:+966532588669"
+            class="px-4 py-2.5 rounded-xl bg-[#1C1917] text-white text-xs font-bold inline-flex items-center gap-2 tabular-nums"
+          >
+            <svg class="w-4 h-4 text-[#D97706]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+            </svg>
+            <span dir="ltr">053 258 8669</span>
+          </a>
+
+          <a
+            id="branchWhatsAppLink"
+            href="https://wa.me/966532588669"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="px-4 py-2.5 rounded-xl bg-[#15803D] text-white text-xs font-bold inline-flex items-center gap-2"
+          >
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+            </svg>
+            <span data-i18n="whatsappBranch">واتساب الفرع</span>
+          </a>
+
+          <a
+            href="https://www.google.com/maps/search/?api=1&query=27.5114,41.6900"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="px-4 py-2.5 rounded-xl bg-[#B91C1C] text-white text-xs font-bold inline-flex items-center gap-2"
+          >
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <polygon points="3 11 22 2 13 21 11 13 3 11" />
+            </svg>
+            <span data-i18n="openGoogleMaps">افتح الاتجاهات في خرائط جوجل</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Address & Map Card -->
+        <div class="fade-item lg:col-span-6 bg-white border border-[#E2D9C8] rounded-2xl p-5 space-y-4">
+          <div class="space-y-2 text-xs sm:text-sm">
+            <div class="flex items-start gap-2.5 text-[#1E1A17]">
+              <svg class="w-4 h-4 text-[#B91C1C] shrink-0 mt-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                <circle cx="12" cy="10" r="3" />
+              </svg>
+              <div>
+                <div id="addressText" class="font-bold">
+                  طريق الملك خالد (طريق عقدة) - بجوار قصر الأواني، حي العزيزية، حائل 55424، المملكة العربية السعودية
+                </div>
+                <div class="text-xs text-[#57504A] mt-0.5 tabular-nums">
+                  4998 7533 العزيزية 82، HADD4998، حائل 55424 • <span dir="ltr">27.5114, 41.6900</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-2.5 text-[#57504A] tabular-nums">
+              <svg class="w-4 h-4 text-[#15803D] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <circle cx="12" cy="12" r="10" />
+                <polyline points="12 6 12 12 16 14" />
+              </svg>
+              <span id="locHoursText">10:00 صباحاً – 2:30 صباحاً يومياً</span>
+            </div>
+          </div>
+
+          <div class="w-full h-56 rounded-xl overflow-hidden border border-[#E2D9C8] bg-[#FAF6EE]">
+            <iframe
+              title="Reef Al Qahira Grills Hail Map"
+              src="https://www.openstreetmap.org/export/embed.html?bbox=41.6800%2C27.5050%2C41.7000%2C27.5180&layer=mapnik&marker=27.5114%2C41.6900"
+              class="w-full h-full border-0"
+              loading="lazy"
+            ></iframe>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-1 text-xs font-bold">
+            <a
+              href="https://hungerstation.com/sa-ar"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-[#B91C1C] hover:underline inline-flex items-center gap-1"
+              data-i18n="hungerstationLink"
+            >
+              اطلب عبر هنقرستيشن
+            </a>
+            <div class="flex items-center gap-4 text-[#57504A]">
+              <a
+                href="https://www.instagram.com/rifalqahirh"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="hover:text-[#1E1A17]"
+              >
+                Instagram (@rifalqahirh)
+              </a>
+              <span>•</span>
+              <span data-i18n="fbName">مشويات ريف القاهرة - حائل</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Banquet & Catering Inquiry Form -->
+        <div class="fade-item lg:col-span-6 bg-white border border-[#E2D9C8] rounded-2xl p-5 flex flex-col justify-between">
+          <div class="space-y-4">
+            <div>
+              <h3 id="banquetTitle" class="text-lg font-bold text-[#1E1A17] font-heritage-ar" data-i18n="banquetTitle">
+                طلبات الولائم والمناسبات (Banquets & Catering)
+              </h3>
+              <p class="text-xs text-[#57504A] mt-0.5" data-i18n="banquetDesc">
+                تجهيز مشويات وولائم العائلات والمناسبات في حائل — الأسعار شاملة ضريبة القيمة المضافة 15%.
+              </p>
+            </div>
+
+            <div id="banquetSuccessBox" class="hidden p-4 rounded-xl bg-[#15803D]/10 border border-[#15803D]/30 space-y-2 text-xs sm:text-sm">
+              <div class="font-bold text-[#15803D]" data-i18n="banquetSentTitle">تم استلام طلب الوليمة بنجاح!</div>
+              <p class="text-[#1E1A17]" data-i18n="banquetSentDesc">
+                يمكنك أيضاً إرسال تفاصيل المناسبة مباشرة عبر واتساب الفرع لتأكيد الموعد.
+              </p>
+              <div class="flex flex-wrap gap-2 pt-1">
+                <a
+                  id="banquetWhatsAppBtn"
+                  href="#"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="px-3.5 py-2 rounded-lg bg-[#15803D] text-white text-xs font-bold inline-flex items-center gap-1.5"
+                  data-i18n="sendWhatsAppDetails"
+                >
+                  إرسال التفاصيل واتساب
+                </a>
+                <button
+                  type="button"
+                  id="banquetResetBtn"
+                  class="px-3.5 py-2 rounded-lg border border-[#E2D9C8] text-xs font-bold"
+                  data-i18n="newRequest"
+                >
+                  طلب جديد
+                </button>
+              </div>
+            </div>
+
+            <form id="banquetForm" class="space-y-3">
+              <div id="banquetError" class="hidden p-2.5 rounded-lg bg-[#B91C1C]/10 text-[#B91C1C] text-xs font-bold"></div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-bold mb-1" data-i18n="nameReq">الاسم *</label>
+                  <input
+                    type="text"
+                    id="banquetName"
+                    required
+                    class="w-full px-3 py-2 rounded-lg bg-[#FAF6EE] border border-[#E2D9C8] text-xs sm:text-sm"
+                  />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold mb-1" data-i18n="mobileReq">رقم الجوال *</label>
+                  <input
+                    type="tel"
+                    id="banquetPhone"
+                    dir="ltr"
+                    required
+                    placeholder="05XXXXXXXX"
+                    class="w-full px-3 py-2 rounded-lg bg-[#FAF6EE] border border-[#E2D9C8] text-xs sm:text-sm tabular-nums"
+                  />
+                </div>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-bold mb-1" data-i18n="guestsCount">عدد المدعوين</label>
+                  <input
+                    type="number"
+                    id="banquetGuests"
+                    min="10"
+                    max="500"
+                    value="30"
+                    class="w-full px-3 py-2 rounded-lg bg-[#FAF6EE] border border-[#E2D9C8] text-xs sm:text-sm tabular-nums"
+                  />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold mb-1" data-i18n="eventDate">تاريخ المناسبة</label>
+                  <input
+                    type="date"
+                    id="banquetDate"
+                    class="w-full px-3 py-2 rounded-lg bg-[#FAF6EE] border border-[#E2D9C8] text-xs sm:text-sm tabular-nums"
+                  />
+                </div>
+              </div>
+              <div>
+                <label class="block text-xs font-bold mb-1" data-i18n="eventNotesLabel">الأصناف المطلوبة أو ملاحظات الوليمة</label>
+                <input
+                  type="text"
+                  id="banquetDetails"
+                  placeholder="مثال: مشكل مشويات، كفتة، طواجن، كشري عائلي، أرز بسمتي"
+                  class="w-full px-3 py-2 rounded-lg bg-[#FAF6EE] border border-[#E2D9C8] text-xs sm:text-sm"
+                />
+              </div>
+              <button
+                type="submit"
+                class="w-full py-2.5 rounded-xl bg-[#B91C1C] hover:bg-[#991B1B] text-white text-xs sm:text-sm font-bold"
+                data-i18n="submitBanquet"
+              >
+                إرسال طلب الوليمة
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-[#1C1917] text-[#FAF6EE] py-8 px-4 sm:px-6 lg:px-8 border-t border-[#E2D9C8]/20">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#E2D9C8]/80">
+      <div class="text-center sm:text-start space-y-1">
+        <div class="font-bold text-sm text-white">
+          <span id="footerBrandName">مشويات ريف القاهرة</span> —
+          <span id="footerBrandSlogan" class="text-[#D97706]">طعم بلدي لكل الناس</span>
+        </div>
+        <div data-i18n="footerVatLine">
+          فرع حائل، حي العزيزية • جميع الأسعار شاملة ضريبة القيمة المضافة (15%)
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-4">
+        <button type="button" id="openPrivacyBtn" class="hover:text-white underline" data-i18n="privacyPolicy">
+          سياسة الخصوصية (PDPL)
+        </button>
+        <span class="tabular-nums" dir="ltr">053 258 8669</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Slide-Over Cart Drawer -->
+  <div id="cartDrawer" class="fixed inset-0 z-50 hidden justify-end bg-[#1C1917]/50">
+    <div class="w-full max-w-md bg-[#FAF6EE] h-full flex flex-col border-s border-[#E2D9C8] overflow-hidden">
+      <div class="p-4 sm:p-5 bg-white border-b border-[#E2D9C8] flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <svg class="w-5 h-5 text-[#B91C1C]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <path d="M16 10a4 4 0 0 1-8 0" />
+          </svg>
+          <h3 id="cartDrawerTitle" class="text-xl font-bold text-[#1E1A17] font-heritage-ar" data-i18n="cartTitle">
+            سلة طلباتك
+          </h3>
+        </div>
+        <button type="button" id="closeCartBtn" aria-label="Close Cart" class="p-2 rounded-lg hover:bg-[#FAF6EE] text-[#57504A]">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="flex-1 overflow-y-auto p-4 sm:p-5 space-y-5 text-start">
+        <div class="space-y-2">
+          <label class="block text-xs font-bold text-[#57504A]" data-i18n="fulfillmentLabel">
+            طريقة استلام الطلب:
+          </label>
+          <div class="grid grid-cols-2 gap-2">
+            <button
+              type="button"
+              data-mode="delivery"
+              class="order-mode-btn py-2 px-2 rounded-lg text-xs font-bold border bg-[#1C1917] text-white border-[#1C1917]"
+              data-i18n="modeDelivery"
+            >
+              توصيل للمنزل
+            </button>
+            <button
+              type="button"
+              data-mode="takeaway"
+              class="order-mode-btn py-2 px-2 rounded-lg text-xs font-bold border bg-white text-[#1E1A17] border-[#E2D9C8]"
+              data-i18n="modeTakeaway"
+            >
+              استلام من الفرع
+            </button>
+          </div>
+        </div>
+
+        <div id="deliveryAddressBox" class="space-y-1.5">
+          <label class="block text-xs font-bold text-[#1E1A17]" data-i18n="deliveryAddressLabel">
+            العنوان (سعر التوصيل يحدد مع العامل):
+          </label>
+          <input
+            type="text"
+            id="deliveryAddressInput"
+            placeholder="مثال: حي العزيزية، شارع كذا، رقم المنزل / الدور"
+            class="w-full px-3 py-2.5 rounded-lg bg-white border border-[#E2D9C8] text-sm font-medium focus:outline-none focus:border-[#B91C1C]"
+          />
+        </div>
+
+        <div id="cartItemsContainer" class="space-y-3"></div>
+
+        <div id="cartSummarySection" class="space-y-4">
+          <div class="space-y-2">
+            <label class="block text-xs font-bold text-[#1E1A17]" data-i18n="kitchenNotesLabel">
+              ملاحظات للمطبخ (اختياري):
+            </label>
+            <input
+              type="text"
+              id="kitchenNotesInput"
+              placeholder="مثال: زيادة طحينة، بدون بصل، تسوية كاملة"
+              class="w-full px-3 py-2 rounded-lg bg-white border border-[#E2D9C8] text-xs focus:outline-none focus:border-[#B91C1C]"
+            />
+          </div>
+
+          <div class="bg-white border border-[#E2D9C8] rounded-xl p-4 space-y-2 text-xs tabular-nums">
+            <div class="flex justify-between text-[#57504A]">
+              <span data-i18n="vatIncludedLabel">شامل ضريبة القيمة المضافة (15%):</span>
+              <span id="cartVatValue">0 ر.س</span>
+            </div>
+            <div class="flex items-baseline justify-between gap-2 font-bold text-[#1E1A17] pt-1 border-t border-[#E2D9C8]">
+              <span data-i18n="priceLabel">السعر:</span>
+              <span class="text-end text-[#B91C1C]">
+                <span id="cartTotalValue">0 ر.س</span>
+                <span id="cartDeliveryNote" class="text-[11px] font-semibold text-[#57504A]">
+                  (غير شامل سعر التوصيل)
+                </span>
+              </span>
+            </div>
+          </div>
+
+          <div class="pt-1">
+            <a
+              id="cartWhatsAppSubmitBtn"
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="w-full py-3 px-4 rounded-xl bg-[#15803D] hover:bg-[#166534] text-white text-sm font-bold transition-colors flex items-center justify-center gap-2"
+              data-i18n="sendWhatsAppOrder"
+            >
+              إرسال الطلب عبر واتساب
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Table Reservation Modal -->
+  <div id="reservationModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-[#1C1917]/50">
+    <div class="w-full max-w-lg bg-white border border-[#E2D9C8] rounded-2xl overflow-hidden text-start max-h-[90vh] flex flex-col">
+      <div class="p-5 bg-[#FAF6EE] border-b border-[#E2D9C8] flex items-center justify-between">
+        <h3 id="resModalTitle" class="text-lg font-bold text-[#1E1A17] font-heritage-ar" data-i18n="resModalTitle">
+          حجز طاولة — مشويات ريف القاهرة
+        </h3>
+        <button type="button" id="closeResBtn" class="p-1.5 rounded-lg hover:bg-white text-[#57504A]">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="p-6 overflow-y-auto space-y-4">
+        <div id="resConfirmedBox" class="hidden p-5 rounded-xl bg-[#15803D]/10 border border-[#15803D]/30 space-y-3"></div>
+
+        <form id="reservationForm" class="space-y-4">
+          <div id="resErrorBox" class="hidden p-3 rounded-lg bg-[#B91C1C]/10 border border-[#B91C1C]/30 text-xs font-bold text-[#B91C1C]"></div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold mb-1" data-i18n="dateReq">التاريخ *</label>
+              <input type="date" id="resDate" required class="w-full px-3 py-2.5 rounded-lg bg-[#FAF6EE] border border-[#E2D9C8] text-sm tabular-nums" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold mb-1" data-i18n="timeReq">الوقت *</label>
+              <select id="resTime" class="w-full px-3 py-2.5 rounded-lg bg-[#FAF6EE] border border-[#E2D9C8] text-sm tabular-nums">
+                <option value="12:00">12:00</option>
+                <option value="13:30">13:30</option>
+                <option value="15:00">15:00</option>
+                <option value="17:00">17:00</option>
+                <option value="19:00">19:00</option>
+                <option value="20:30" selected>20:30</option>
+                <option value="22:00">22:00</option>
+                <option value="23:30">23:30</option>
+                <option value="01:00">01:00</option>
+                <option value="01:30">01:30</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold mb-1" data-i18n="guestsLabel">عدد الضيوف</label>
+              <select id="resGuests" class="w-full px-3 py-2.5 rounded-lg bg-[#FAF6EE] border border-[#E2D9C8] text-sm tabular-nums">
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4" selected>4</option>
+                <option value="6">6</option>
+                <option value="8">8</option>
+                <option value="10">10</option>
+                <option value="15">15</option>
+                <option value="20+">20+</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold mb-1" data-i18n="sectionLabel">قسم الجلوس</label>
+              <select id="resSection" class="w-full px-3 py-2.5 rounded-lg bg-[#FAF6EE] border border-[#E2D9C8] text-sm">
+                <option value="family" data-i18n="secFamily">قسم العائلات - جلسات خاصة</option>
+                <option value="solo" data-i18n="secSolo">قسم الأفراد</option>
+                <option value="accessible" data-i18n="secAccessible">طاولة مهيأة للكراسي المتحركة</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold mb-1" data-i18n="guestNameReq">اسم الضيف *</label>
+              <input type="text" id="resName" required class="w-full px-3 py-2.5 rounded-lg bg-[#FAF6EE] border border-[#E2D9C8] text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold mb-1" data-i18n="mobileReq">رقم الجوال السعودي *</label>
+              <input type="tel" id="resPhone" dir="ltr" required placeholder="05XXXXXXXX" class="w-full px-3 py-2.5 rounded-lg bg-[#FAF6EE] border border-[#E2D9C8] text-sm tabular-nums" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold mb-1" data-i18n="extraNotes">ملاحظات إضافية</label>
+            <input type="text" id="resNotes" class="w-full px-3 py-2 rounded-lg bg-[#FAF6EE] border border-[#E2D9C8] text-sm" />
+          </div>
+
+          <button type="submit" class="w-full py-3 rounded-xl bg-[#B91C1C] hover:bg-[#991B1B] text-white font-bold text-sm" data-i18n="confirmReservation">
+            تأكيد حجز الطاولة
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Account Modal (Email & Password only, no OTP, no Loyalty Points) -->
+  <div id="authModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-[#1C1917]/50">
+    <div class="w-full max-w-lg bg-white border border-[#E2D9C8] rounded-2xl overflow-hidden text-start max-h-[90vh] flex flex-col">
+      <div class="p-5 bg-[#FAF6EE] border-b border-[#E2D9C8] flex items-center justify-between">
+        <h3 id="authModalTitle" class="text-lg font-bold text-[#1E1A17] font-heritage-ar" data-i18n="authTitle">
+          تسجيل الدخول / إنشاء حساب
+        </h3>
+        <button type="button" id="closeAuthBtn" class="p-1.5 rounded-lg hover:bg-white text-[#57504A]">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+
+      <div id="authModalBody" class="p-6 overflow-y-auto space-y-5"></div>
+    </div>
+  </div>
+
+  <!-- PDPL Privacy Policy Modal -->
+  <div id="privacyModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-[#1C1917]/50">
+    <div class="w-full max-w-lg bg-white border border-[#E2D9C8] rounded-2xl overflow-hidden text-start">
+      <div class="p-5 bg-[#FAF6EE] border-b border-[#E2D9C8] flex items-center justify-between">
+        <h3 class="text-lg font-bold text-[#1E1A17] font-heritage-ar" data-i18n="privacyTitle">
+          سياسة الخصوصية ونظام حماية البيانات الشخصية (PDPL)
+        </h3>
+        <button type="button" id="closePrivacyBtn" class="p-1.5 rounded-lg hover:bg-white text-[#57504A]">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+      <div class="p-6 space-y-3 text-xs sm:text-sm text-[#57504A] leading-relaxed">
+        <p data-i18n="privacyP1">
+          تلتزم إدارة مطعم مشويات ريف القاهرة (فرع حائل - حي العزيزية) التزاماً كاملاً بنظام حماية البيانات الشخصية في المملكة العربية السعودية (PDPL).
+        </p>
+        <ul class="list-disc ps-5 space-y-1.5">
+          <li data-i18n="privacyLi1">يتم جمع رقم الجوال وعنوان التوصيل فقط لغرض تنفيذ طلبات التوصيل أو تأكيد حجوزات الطاولات.</li>
+          <li data-i18n="privacyLi2">لا تتم مشاركة بيانات العملاء مع أي أطراف تسويقية خارجية.</li>
+          <li data-i18n="privacyLi3">يمكنكم طلب تعديل أو حذف بياناتكم في أي وقت عبر التواصل مع فرع حائل على 0532588669.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Banner -->
+  <div
+    id="toastBanner"
+    class="fixed bottom-5 start-1/2 -translate-x-1/2 rtl:translate-x-1/2 z-50 hidden px-4 py-3 rounded-xl bg-[#1C1917] text-[#FAF6EE] border border-[#D97706] text-xs sm:text-sm font-bold items-center gap-2.5"
+  >
+    <span id="toastText"></span>
+  </div>
+
+  <script>
+    // Single chicken dish image used for hero, all menu items, cart items, and past orders
+    const CHICKEN_DISH_IMAGE =
+      'https://images.unsplash.com/photo-1598103442097-8b74394b95c6?auto=format&fit=crop&w=800&q=80';
+
+    const RESTAURANT_INFO = {
+      name: { ar: 'مشويات ريف القاهرة', en: 'Reef Al Qahira Grills' },
+      slogan: { ar: 'طعم بلدي لكل الناس', en: 'Authentic Country Taste for Everyone' },
+      subSlogan: {
+        ar: 'أصالة المشويات المصرية على الفحم الطبيعي والطواجن الفلاحي في قلب حائل',
+        en: 'Authentic Egyptian charcoal grills & slow-baked clay casseroles in the heart of Hail'
+      },
+      address: {
+        ar: 'طريق الملك خالد (طريق عقدة) - بجوار قصر الأواني، حي العزيزية، حائل 55424، المملكة العربية السعودية',
+        en: 'King Khalid Rd (Oqdah Rd), Next to Qasr Al Awani, Al Aziziyah, Hail 55424, Saudi Arabia'
+      },
+      hours: { ar: '10:00 صباحاً – 2:30 صباحاً يومياً', en: '10:00 AM – 02:30 AM Daily' },
+      phoneDisplay: '053 258 8669',
+      whatsappNumber: '966532588669'
+    };
+
+    const CATEGORIES = [
+      { id: 'all', ar: 'جميع الأصناف', en: 'All Dishes' },
+      { id: 'grills', ar: 'المشويات على الفحم', en: 'Charcoal Grills' },
+      { id: 'poultry', ar: 'الطيور والمحمر', en: 'Poultry & Stuffed' },
+      { id: 'casseroles', ar: 'الطواجن والأطباق المصرية', en: 'Clay Casseroles & Classics' },
+      { id: 'koshary', ar: 'ركن الكشري المصري', en: 'Egyptian Koshary' },
+      { id: 'sides', ar: 'المقبلات والسلطات', en: 'Appetizers & Salads' }
+    ];
+
+    const MENU_ITEMS = [
+      {
+        id: 'mixed-grill',
+        category: 'grills',
+        name: { ar: 'مشكل مشويات ريف القاهرة', en: 'Reef Al Qahira Mixed Grill' },
+        description: {
+          ar: 'تشكيلة فاخرة من كباب اللحم البلدي والكفتة والشيش طاووق والطرب الضاني على الفحم، تقدم مع أرز بسمتي وخضار مشوي وسلطة طحينة.',
+          en: 'Assorted local lamb kebab, charcoal kofta, shish tawook, and lamb tarb served with saffron rice, grilled vegetables, and sesame tahini.'
+        },
+        tags: ['bestseller', 'family'],
+        badge: { ar: 'الأكثر طلباً', en: 'House Signature' },
+        portions: [
+          { id: 'portion', label: { ar: 'نفر', en: 'Portion' }, price: 35 },
+          { id: 'half', label: { ar: 'نصف كيلو', en: '½ Kg' }, price: 65 },
+          { id: 'full', label: { ar: 'كيلو كامل', en: '1 Kg' }, price: 125 }
+        ]
+      },
+      {
+        id: 'lamb-kebab',
+        category: 'grills',
+        name: { ar: 'كباب لحم بلدي', en: 'Local Lamb Kebab' },
+        description: {
+          ar: 'مكعبات لحم الضأن البلدي الطازج متبلة بتتبيلة ريف القاهرة السرية ومشوية ببطء على جمر الفحم الطبيعي.',
+          en: 'Tender local lamb cubes marinated in traditional Egyptian herbs and seared over natural hardwood charcoal.'
+        },
+        tags: ['bestseller', 'family'],
+        badge: { ar: 'لحم بلدي طازج', en: 'Fresh Local Lamb' },
+        portions: [
+          { id: 'portion', label: { ar: 'نفر', en: 'Portion' }, price: 45 },
+          { id: 'half', label: { ar: 'نصف كيلو', en: '½ Kg' }, price: 80 },
+          { id: 'full', label: { ar: 'كيلو كامل', en: '1 Kg' }, price: 160 }
+        ]
+      },
+      {
+        id: 'charcoal-kofta',
+        category: 'grills',
+        name: { ar: 'كفتة مشوية على الفحم', en: 'Charcoal Grilled Kofta' },
+        description: {
+          ar: 'أسياخ الكفتة المصرية المتبلة بالبقدونس والبهارات الشرقية، مشوية بعناية لتحافظ على عصارتها وطراوتها.',
+          en: 'Hand-minced spiced meat skewers infused with fresh parsley and oriental spices, chargrilled to juicy perfection.'
+        },
+        tags: ['bestseller', 'solo', 'family'],
+        portions: [
+          { id: 'portion', label: { ar: 'نفر', en: 'Portion' }, price: 30 },
+          { id: 'half', label: { ar: 'نصف كيلو', en: '½ Kg' }, price: 60 },
+          { id: 'full', label: { ar: 'كيلو كامل', en: '1 Kg' }, price: 120 }
+        ]
+      },
+      {
+        id: 'lamb-tarb',
+        category: 'grills',
+        name: { ar: 'طرب ضاني مشوي', en: 'Grilled Lamb Tarb' },
+        description: {
+          ar: 'كفتة بلدي ملفوفة بمنديل الضأن الرقيق، تتحمر على الفحم لتمنحك قرمشة ذهبية ومذاقاً مصرياً أصيلاً.',
+          en: 'Seasoned Egyptian kofta wrapped in delicate lamb caul fat, crisped over glowing embers for rich flavor.'
+        },
+        tags: ['bestseller', 'family'],
+        badge: { ar: 'تخصص مصري', en: 'Egyptian Classic' },
+        portions: [
+          { id: 'portion', label: { ar: 'نفر', en: 'Portion' }, price: 35 },
+          { id: 'half', label: { ar: 'نصف كيلو', en: '½ Kg' }, price: 70 },
+          { id: 'full', label: { ar: 'كيلو كامل', en: '1 Kg' }, price: 140 }
+        ]
+      },
+      {
+        id: 'lamb-chops',
+        category: 'grills',
+        name: { ar: 'ريش ضاني مشوية', en: 'Grilled Lamb Chops' },
+        description: {
+          ar: 'ريش ضاني مختارة متبلة بالأعشاب والليمون والفلفل الأسود، مشوية على الفحم ومقدمة ساخنة.',
+          en: 'Prime herb-and-lemon marinated lamb ribs seared directly over open charcoal flames.'
+        },
+        tags: ['family'],
+        portions: [
+          { id: 'portion', label: { ar: 'نفر', en: 'Portion' }, price: 45 },
+          { id: 'half', label: { ar: 'نصف كيلو', en: '½ Kg' }, price: 85 },
+          { id: 'full', label: { ar: 'كيلو كامل', en: '1 Kg' }, price: 165 }
+        ]
+      },
+      {
+        id: 'grilled-liver',
+        category: 'grills',
+        name: { ar: 'كبدة مشوية على الفحم', en: 'Charcoal Grilled Liver' },
+        description: {
+          ar: 'شرائح كبدة طازجة متبلة بالكمون والثوم والليمون والفلفل الرومي، مشوية على الفحم.',
+          en: 'Fresh liver slices seasoned with roasted cumin, garlic, lemon, and mild chili over hot coals.'
+        },
+        tags: ['solo'],
+        portions: [
+          { id: 'portion', label: { ar: 'نفر', en: 'Portion' }, price: 25 },
+          { id: 'half', label: { ar: 'نصف كيلو', en: '½ Kg' }, price: 50 },
+          { id: 'full', label: { ar: 'كيلو كامل', en: '1 Kg' }, price: 100 }
+        ]
+      },
+      {
+        id: 'shish-tawook',
+        category: 'grills',
+        name: { ar: 'شيش طاووق مشوي', en: 'Grilled Shish Tawook' },
+        description: {
+          ar: 'مكعبات صدور الدجاج الطرية المتبلة بالزبادي والبهارات المصرية والبابريكا، مشوية مع الخضار.',
+          en: 'Yogurt-and-spice marinated chicken breast skewers chargrilled with sweet bell peppers.'
+        },
+        tags: ['solo', 'family'],
+        portions: [
+          { id: 'portion', label: { ar: 'نفر', en: 'Portion' }, price: 25 },
+          { id: 'half', label: { ar: 'نصف كيلو', en: '½ Kg' }, price: 50 },
+          { id: 'full', label: { ar: 'كيلو كامل', en: '1 Kg' }, price: 100 }
+        ]
+      },
+      {
+        id: 'stuffed-pigeon',
+        category: 'poultry',
+        name: { ar: 'حمام محشي فريك أو أرز', en: 'Egyptian Stuffed Pigeon' },
+        description: {
+          ar: 'حمام بلدي محشي بالفريك الصعيدي المدخن أو الأرز بالخلطة المصرية ومحمر بالسمن البلدي حتى اللون الذهبي.',
+          en: 'Traditional Egyptian pigeon stuffed with spiced roasted freekeh or herbed rice, seared golden in clarified butter.'
+        },
+        tags: ['bestseller', 'solo', 'family'],
+        badge: { ar: 'سمن بلدي', en: 'Pure Ghee Seared' },
+        portions: [
+          { id: 'single', label: { ar: 'فردة حمام', en: '1 Piece' }, price: 35 },
+          { id: 'pair', label: { ar: 'جوز حمام (2)', en: 'Pair (2 Pcs)' }, price: 68 }
+        ]
+      },
+      {
+        id: 'rotisserie-chicken',
+        category: 'poultry',
+        name: { ar: 'فراخ شواية على الفحم', en: 'Charcoal Rotisserie Chicken' },
+        description: {
+          ar: 'دجاج مشوي على الفحم بتتبيلة الريف الخاصة، يقدم مع الأرز أو الخبز الطازج والثومية والمخلل.',
+          en: 'Whole or half chicken slow-roasted over charcoal, served with rice or fresh bread, garlic sauce, and pickles.'
+        },
+        tags: ['bestseller', 'solo', 'family'],
+        portions: [
+          { id: 'half', label: { ar: 'نصف حبة', en: 'Half Chicken' }, price: 18 },
+          { id: 'whole', label: { ar: 'حبة كاملة', en: 'Whole Chicken' }, price: 35 }
+        ]
+      },
+      {
+        id: 'roasted-baladi-chicken',
+        category: 'poultry',
+        name: { ar: 'فراخ محمرة بلدي', en: 'Traditional Roasted Chicken' },
+        description: {
+          ar: 'دجاج مسلوق في مرق الهيل والمستكة ومحمّر بالسمن البلدي على الطريقة المصرية المنزلية.',
+          en: 'Slow-simmered in cardamom-mastic broth and pan-roasted until golden and crisp.'
+        },
+        tags: ['family'],
+        portions: [
+          { id: 'half', label: { ar: 'نصف حبة', en: 'Half Chicken' }, price: 20 },
+          { id: 'whole', label: { ar: 'حبة كاملة', en: 'Whole Chicken' }, price: 38 }
+        ]
+      },
+      {
+        id: 'half-chicken-meal',
+        category: 'poultry',
+        name: { ar: 'وجبة نصف فروج محمر مع الأرز والخضار', en: 'Half Roasted Chicken Meal with Rice & Veggies' },
+        description: {
+          ar: 'وجبة متكاملة تضم نصف دجاجة محمرة مع أرز بسمتي أو بالشعرية وطاجن خضار طازج وسلطة.',
+          en: 'Complete solo feast: half golden roasted chicken with fragrant rice, seasonal vegetables, and baladi salad.'
+        },
+        tags: ['solo'],
+        portions: [{ id: 'meal', label: { ar: 'وجبة كاملة', en: 'Full Meal' }, price: 29 }]
+      },
+      {
+        id: 'chicken-pasta-meal',
+        category: 'poultry',
+        name: { ar: 'وجبة دجاج مع مكرونة محمرة', en: 'Chicken Meal with Toasted Egyptian Pasta' },
+        description: {
+          ar: 'قطع دجاج محمرة تقدم مع المكرونة المحمرة بالمرق والصلصة المصرية المتبلة.',
+          en: 'Golden roasted chicken served alongside traditional toasted Egyptian pasta simmered in rich savory broth.'
+        },
+        tags: ['solo'],
+        portions: [{ id: 'meal', label: { ar: 'وجبة فردية', en: 'Solo Meal' }, price: 17 }]
+      },
+      {
+        id: 'bechamel-pasta',
+        category: 'casseroles',
+        name: { ar: 'طاجن مكرونة بالبشاميل', en: 'Baked Béchamel Pasta Casserole' },
+        description: {
+          ar: 'طبقات مكرونة القلم باللحم المفروم المعصج وصوص البشاميل الكريمي المخبوز في الفرن حتى الاحمرار.',
+          en: 'Penne layered with spiced minced beef and velvety baked béchamel crust fresh from the oven.'
+        },
+        tags: ['bestseller', 'solo'],
+        badge: { ar: 'ساخن من الفرن', en: 'Oven Baked' },
+        portions: [{ id: 'tagine', label: { ar: 'طاجن', en: 'Casserole' }, price: 22 }]
+      },
+      {
+        id: 'beef-onion-tagine',
+        category: 'casseroles',
+        name: { ar: 'طاجن لحم بالبصل والفخار', en: 'Slow-Cooked Beef & Onion Clay Tagine' },
+        description: {
+          ar: 'موزات وقطع لحم بلدي مطهوة ببطء في الفخار مع البصل المكرمل والبهارات المصرية العريقة.',
+          en: 'Tender beef chunks slow-braised with caramelized sweet onions in a sealed earthenware clay pot.'
+        },
+        tags: ['bestseller', 'solo', 'family'],
+        portions: [{ id: 'tagine', label: { ar: 'طاجن فخار', en: 'Clay Pot' }, price: 35 }]
+      },
+      {
+        id: 'molokhia-tagine',
+        category: 'casseroles',
+        name: { ar: 'طاجن ملوخية مصرية بالثوم', en: 'Egyptian Molokhia Casserole' },
+        description: {
+          ar: 'ملوخية خضراء مفرومة ناعماً ومطهوة بالمرق الغني مع طشة الثوم والكزبرة الساخنة.',
+          en: 'Finely minced green jute leaves simmered in rich broth and finished with sizzling garlic-coriander tasha.'
+        },
+        tags: ['solo', 'family'],
+        portions: [{ id: 'tagine', label: { ar: 'طاجن', en: 'Casserole' }, price: 15 }]
+      },
+      {
+        id: 'okra-lamb-tagine',
+        category: 'casseroles',
+        name: { ar: 'طاجن بامية باللحم الضاني', en: 'Okra Tagine with Lamb' },
+        description: {
+          ar: 'بامية بلدي صغيرة مطهوة في الفخار مع قطع اللحم الضاني وصلصة الطماطم والثوم والليمون.',
+          en: 'Baby okra baked in clay with tender lamb chunks in rich tomato-garlic sauce.'
+        },
+        tags: ['solo', 'family'],
+        portions: [{ id: 'tagine', label: { ar: 'طاجن فخار', en: 'Clay Pot' }, price: 32 }]
+      },
+      {
+        id: 'mixed-mahshi',
+        category: 'casseroles',
+        name: { ar: 'حلة محشي مشكل', en: 'Mixed Stuffed Vegetables Pot' },
+        description: {
+          ar: 'تشكيلة ورق عنب وملفوف وكوسا وفلفل رومي محشوة بالأرز المصري والخضرة والخلطة الفلاحي.',
+          en: 'Vine leaves, tender cabbage rolls, zucchini, and bell peppers stuffed with fragrant herbed rice.'
+        },
+        tags: ['bestseller', 'family'],
+        badge: { ar: 'خلطة فلاحي', en: 'Village Recipe' },
+        portions: [
+          { id: 'small', label: { ar: 'حلة صغيرة', en: 'Small Pot' }, price: 25 },
+          { id: 'family', label: { ar: 'حلة عائلية', en: 'Family Pot' }, price: 45 }
+        ]
+      },
+      {
+        id: 'crispy-mombar',
+        category: 'casseroles',
+        name: { ar: 'ممبار محمر بلدي', en: 'Crispy Stuffed Mombar' },
+        description: {
+          ar: 'ممبار بلدي محشو بخلطة الأرز والطماطم والأعشاب الطازجة ومحمّر حتى القرمشة.',
+          en: 'Traditional herbed rice-and-tomato stuffed casings fried until crisp and golden.'
+        },
+        tags: ['solo', 'family'],
+        portions: [{ id: 'portion', label: { ar: 'صحن', en: 'Plate' }, price: 25 }]
+      },
+      {
+        id: 'braised-beef-meal',
+        category: 'casseroles',
+        name: { ar: 'وجبة لحمة مع أرز', en: 'Braised Beef Meal with Rice' },
+        description: {
+          ar: 'قطع لحم بلدي مطهوة بصلصة الطاجن الغنية تقدم مع أرز بالشعرية وسلطة بلدي.',
+          en: 'Slow-braised local beef served over vermicelli rice with house baladi salad.'
+        },
+        tags: ['solo'],
+        portions: [{ id: 'meal', label: { ar: 'وجبة كاملة', en: 'Full Meal' }, price: 34 }]
+      },
+      {
+        id: 'super-koshary',
+        category: 'koshary',
+        name: { ar: 'كشري سوبر', en: 'Super Koshary' },
+        description: {
+          ar: 'الأرز والعدس الأسود والمكرونة والحمص مع البصل المقرمش وصلصة الطماطم والدقة والشطة المصرية.',
+          en: 'Layered rice, black lentils, macaroni, chickpeas, crispy fried onions, spiced tomato sauce, and garlic-vinegar daqqa.'
+        },
+        tags: ['bestseller', 'solo'],
+        portions: [{ id: 'super', label: { ar: 'علبة سوبر', en: 'Super Bowl' }, price: 20 }]
+      },
+      {
+        id: 'royal-koshary',
+        category: 'koshary',
+        name: { ar: 'كشري ريف القاهرة الملكي', en: 'Reef Al Qahira Special Koshary' },
+        description: {
+          ar: 'حجم ملكي فاخر غني بالصلصة والبصل المقرمش مع إضافتك المفضلة من الكبدة الإسكندراني أو الدجاج المقرمش.',
+          en: 'Loaded extra-large royal portion topped with your choice of Alexandrian spiced liver or crispy chicken.'
+        },
+        tags: ['bestseller', 'solo'],
+        badge: { ar: 'اختيار الشيف', en: 'Chef Special' },
+        portions: [
+          { id: 'liver', label: { ar: 'بالكبدة', en: 'With Liver' }, price: 28 },
+          { id: 'chicken', label: { ar: 'بالدجاج المقرمش', en: 'With Crispy Chicken' }, price: 28 }
+        ]
+      },
+      {
+        id: 'family-koshary',
+        category: 'koshary',
+        name: { ar: 'كشري عائلي (يكفي ٤–٥ أشخاص)', en: 'Family Koshary Box (Serves 4–5)' },
+        description: {
+          ar: 'بوكس الكشري العائلي المتكامل مع علب الصلصة والدقة والشطة والحمص والبصل المقرمش المنفصلة.',
+          en: 'Generous family feast box with separate containers of spiced tomato sauce, garlic vinegar, chili oil, and crispy onions.'
+        },
+        tags: ['family'],
+        portions: [{ id: 'box', label: { ar: 'بوكس عائلي', en: 'Family Box' }, price: 65 }]
+      },
+      {
+        id: 'baladi-salad',
+        category: 'sides',
+        name: { ar: 'سلطة بلدي مصرية', en: 'Egyptian Baladi Salad' },
+        description: {
+          ar: 'طماطم وخيار وبصل أحمر وبقدونس متبلة بالليمون والكمون والخل وماء السلطة المصري الشهير.',
+          en: 'Diced tomatoes, cucumbers, red onion, and parsley tossed in lemon-cumin vinaigrette.'
+        },
+        tags: ['solo', 'family'],
+        portions: [{ id: 'bowl', label: { ar: 'صحن', en: 'Bowl' }, price: 6 }]
+      },
+      {
+        id: 'tahini-salad',
+        category: 'sides',
+        name: { ar: 'سلطة طحينة بالسمسم', en: 'Creamy Sesame Tahini' },
+        description: {
+          ar: 'طحينة سمسم بلدي مخفوقة بالليمون والثوم والكمون وزيت الزيتون، الرفيق المثالي للمشويات.',
+          en: 'Velvety roasted sesame tahini whipped with fresh lemon juice, garlic, and cumin.'
+        },
+        tags: ['bestseller', 'solo', 'family'],
+        portions: [{ id: 'bowl', label: { ar: 'صحن', en: 'Bowl' }, price: 6 }]
+      },
+      {
+        id: 'baba-ghanoush',
+        category: 'sides',
+        name: { ar: 'بابا غنوج مشوي', en: 'Smoky Baba Ghanoush' },
+        description: {
+          ar: 'باذنجان مشوي على اللهب مهروس مع الطحينة والليمون والفلفل الرومي وزيت الزيتون.',
+          en: 'Fire-roasted eggplant blended with sesame tahini, lemon, sweet peppers, and olive oil.'
+        },
+        tags: ['solo', 'family'],
+        portions: [{ id: 'bowl', label: { ar: 'صحن', en: 'Bowl' }, price: 7 }]
+      },
+      {
+        id: 'house-pickles',
+        category: 'sides',
+        name: { ar: 'مخلل بلدي مشكل', en: 'House Pickles' },
+        description: {
+          ar: 'تشكيلة مخللات مصرية محضرة في المطعم (لفت، خيار، جزر، زيتون وفلفل).',
+          en: 'House-cured Egyptian turnips, cucumbers, carrots, olives, and mild peppers.'
+        },
+        tags: ['solo', 'family'],
+        portions: [{ id: 'bowl', label: { ar: 'صحن', en: 'Bowl' }, price: 5 }]
+      },
+      {
+        id: 'basmati-rice',
+        category: 'sides',
+        name: { ar: 'أرز بسمتي أصفر / أرز بالشعرية', en: 'Saffron Basmati or Vermicelli Rice' },
+        description: {
+          ar: 'أرز بسمتي ذهبي مبهر أو أرز مصري بالشعرية المحمرة بالسمن البلدي.',
+          en: 'Fragrant golden saffron basmati rice or Egyptian rice toasted with golden vermicelli.'
+        },
+        tags: ['solo', 'family'],
+        portions: [
+          { id: 'saffron', label: { ar: 'بسمتي أصفر', en: 'Saffron Basmati' }, price: 8 },
+          { id: 'vermicelli', label: { ar: 'أرز بالشعرية', en: 'Vermicelli Rice' }, price: 8 }
+        ]
+      }
+    ];
+
+    const I18N = {
+      navHome: { ar: 'الرئيسية', en: 'Home' },
+      navMenu: { ar: 'المنيو', en: 'Menu' },
+      navAmenities: { ar: 'الخدمات والوصول', en: 'Services & Access' },
+      navLocation: { ar: 'عروض الولائم وموقعنا', en: 'Banquets & Location' },
+      bookTable: { ar: 'احجز طاولة', en: 'Book Table' },
+      cart: { ar: 'السلة', en: 'Cart' },
+      districtBadge: { ar: 'حي العزيزية • حائل', en: 'Al Aziziyah • Hail' },
+      orderFromMenu: { ar: 'اطلب من المنيو الآن', en: 'Order from Menu' },
+      quickWhatsApp: { ar: 'طلب سريع عبر واتساب', en: 'Quick WhatsApp Order' },
+      reserveTable: { ar: 'احجز طاولة', en: 'Reserve a Table' },
+      vatNoteShort: { ar: 'الأسعار شاملة ضريبة القيمة المضافة 15%', en: 'All prices include 15% VAT' },
+      vatNoteFull: { ar: 'الأسعار بالريال السعودي (ر.س) وشاملة ضريبة القيمة المضافة 15%.', en: 'Prices in SAR (ر.س) and inclusive of 15% VAT.' },
+      heroFavoriteTag: { ar: 'الأكثر طلباً في حائل', en: 'Hail Guest Favorite' },
+      heroDishTitle: { ar: 'مشكل مشويات ريف القاهرة', en: 'Reef Al Qahira Mixed Grill' },
+      fromLabel: { ar: 'يبدأ من', en: 'From' },
+      sarUnit: { ar: 'ر.س', en: 'SAR' },
+      accessTitle: { ar: 'إمكانية الوصول الكاملة', en: 'Full Accessibility' },
+      accessDesc: {
+        ar: 'موقف سيارات مهيأ للكراسي المتحركة، مدخل مهيأ، جلسات مهيأة، ودورة مياه مهيأة لراحة جميع ضيوفنا.',
+        en: 'Wheelchair-accessible car park, entrance, dining seating, and restrooms for effortless guest comfort.'
+      },
+      serviceTitle: { ar: 'خيارات خدمة متنوعة', en: 'Flexible Dining & Delivery' },
+      serviceDesc: {
+        ar: 'جلسات داخلية وعائلات، استلام سفري، توصيل مباشر، توصيل بدون تلامس، وخدمة الطلب عبر هنقرستيشن.',
+        en: 'Dine-in with family & solo sections, takeaway, direct & no-contact delivery, plus HungerStation.'
+      },
+      popularTitle: { ar: 'مشهور للغداء والعشاء والولائم', en: 'Popular for Meals & Feasts' },
+      popularDesc: {
+        ar: 'وجهة مثالية للغداء والعشاء والوجبات الفردية وولائم العائلات والمناسبات في حائل.',
+        en: 'Ideal for daily lunch, late dinner, solo meals, and family feasts across Hail.'
+      },
+      menuEyebrow: { ar: 'منيو ريف القاهرة الكامل', en: 'Complete Menu Catalog' },
+      menuHeading: { ar: 'اختر صنفك وحجم الحصة أو الوزن', en: 'Select Your Dish & Portion Size' },
+      qfAll: { ar: 'الكل', en: 'All' },
+      qfBest: { ar: 'الأكثر طلباً', en: 'Bestsellers' },
+      qfFamily: { ar: 'مناسب للعائلات', en: 'Family Feasts' },
+      qfSolo: { ar: 'وجبات فردية', en: 'Solo Meals' },
+      locEyebrow: { ar: 'الموقع والتواصل والولائم', en: 'Location, Contact & Banquets' },
+      locHeading: { ar: 'تفضل بزيارتنا في حي العزيزية — حائل', en: 'Visit Us in Al Aziziyah, Hail' },
+      whatsappBranch: { ar: 'واتساب الفرع', en: 'WhatsApp Branch' },
+      openGoogleMaps: { ar: 'افتح الاتجاهات في خرائط جوجل', en: 'Open Directions in Google Maps' },
+      hungerstationLink: { ar: 'اطلب عبر هنقرستيشن', en: 'Order on HungerStation' },
+      fbName: { ar: 'مشويات ريف القاهرة - حائل', en: 'Reef Al Qahira - Hail' },
+      banquetTitle: { ar: 'طلبات الولائم والمناسبات (Banquets & Catering)', en: 'Banquets & Catering Requests' },
+      banquetDesc: {
+        ar: 'تجهيز مشويات وولائم العائلات والمناسبات في حائل — الأسعار شاملة ضريبة القيمة المضافة 15%.',
+        en: 'Custom charcoal feasts, grills, and family gatherings in Hail — prices include 15% VAT.'
+      },
+      banquetSentTitle: { ar: 'تم استلام طلب الوليمة بنجاح!', en: 'Your catering inquiry has been recorded!' },
+      banquetSentDesc: {
+        ar: 'يمكنك أيضاً إرسال تفاصيل المناسبة مباشرة عبر واتساب الفرع لتأكيد الموعد.',
+        en: 'You can also send the event details directly via WhatsApp for instant confirmation.'
+      },
+      sendWhatsAppDetails: { ar: 'إرسال التفاصيل واتساب', en: 'Send via WhatsApp' },
+      newRequest: { ar: 'طلب جديد', en: 'New Request' },
+      nameReq: { ar: 'الاسم *', en: 'Name *' },
+      mobileReq: { ar: 'رقم الجوال السعودي *', en: 'Saudi Mobile *' },
+      guestsCount: { ar: 'عدد المدعوين', en: 'Estimated Guests' },
+      eventDate: { ar: 'تاريخ المناسبة', en: 'Event Date' },
+      eventNotesLabel: { ar: 'الأصناف المطلوبة أو ملاحظات الوليمة', en: 'Menu Preferences / Notes' },
+      submitBanquet: { ar: 'إرسال طلب الوليمة', en: 'Submit Catering Inquiry' },
+      footerVatLine: {
+        ar: 'فرع حائل، حي العزيزية • جميع الأسعار شاملة ضريبة القيمة المضافة (15%)',
+        en: 'Hail Branch, Al Aziziyah • All prices include 15% VAT'
+      },
+      privacyPolicy: { ar: 'سياسة الخصوصية (PDPL)', en: 'PDPL Privacy Policy' },
+      cartTitle: { ar: 'سلة طلباتك', en: 'Your Order Cart' },
+      fulfillmentLabel: { ar: 'طريقة استلام الطلب:', en: 'Order Fulfillment Mode:' },
+      modeDelivery: { ar: 'توصيل للمنزل', en: 'Home Delivery' },
+      modeTakeaway: { ar: 'استلام من الفرع', en: 'Branch Takeaway' },
+      deliveryAddressLabel: {
+        ar: 'العنوان (سعر التوصيل يحدد مع العامل):',
+        en: 'Address (Delivery fee determined with the staff):'
+      },
+      kitchenNotesLabel: { ar: 'ملاحظات للمطبخ (اختياري):', en: 'Kitchen Notes (Optional):' },
+      vatIncludedLabel: { ar: 'شامل ضريبة القيمة المضافة (15%):', en: 'Includes 15% VAT:' },
+      priceLabel: { ar: 'السعر:', en: 'Total:' },
+      sendWhatsAppOrder: { ar: 'إرسال الطلب عبر واتساب', en: 'Send Order via WhatsApp' },
+      resModalTitle: { ar: 'حجز طاولة — مشويات ريف القاهرة', en: 'Reserve a Table — Reef Al Qahira' },
+      dateReq: { ar: 'التاريخ *', en: 'Date *' },
+      timeReq: { ar: 'الوقت *', en: 'Time Slot *' },
+      guestsLabel: { ar: 'عدد الضيوف', en: 'Party Size' },
+      sectionLabel: { ar: 'قسم الجلوس', en: 'Seating Section' },
+      secFamily: { ar: 'قسم العائلات - جلسات خاصة', en: 'Family Section - Private' },
+      secSolo: { ar: 'قسم الأفراد', en: 'Solo / General Dining' },
+      secAccessible: { ar: 'طاولة مهيأة للكراسي المتحركة', en: 'Wheelchair-Accessible Table' },
+      guestNameReq: { ar: 'اسم الضيف *', en: 'Guest Name *' },
+      extraNotes: { ar: 'ملاحظات إضافية', en: 'Special Requests' },
+      confirmReservation: { ar: 'تأكيد حجز الطاولة', en: 'Confirm Table Reservation' },
+      authTitle: { ar: 'تسجيل الدخول / إنشاء حساب', en: 'Sign In / Create Account' },
+      privacyTitle: {
+        ar: 'سياسة الخصوصية ونظام حماية البيانات الشخصية (PDPL)',
+        en: 'Saudi PDPL Privacy Policy & Data Protection'
+      },
+      privacyP1: {
+        ar: 'تلتزم إدارة مطعم مشويات ريف القاهرة (فرع حائل - حي العزيزية) التزاماً كاملاً بنظام حماية البيانات الشخصية في المملكة العربية السعودية (PDPL).',
+        en: 'Reef Al Qahira Grills (Hail Branch — Al Aziziyah) strictly adheres to the Saudi Personal Data Protection Law (PDPL).'
+      },
+      privacyLi1: {
+        ar: 'يتم جمع رقم الجوال وعنوان التوصيل فقط لغرض تنفيذ طلبات التوصيل أو تأكيد حجوزات الطاولات.',
+        en: 'Mobile numbers and delivery addresses are collected solely to fulfill orders and confirm table reservations.'
+      },
+      privacyLi2: {
+        ar: 'لا تتم مشاركة بيانات العملاء مع أي أطراف تسويقية خارجية.',
+        en: 'Customer data is never sold or shared with external marketing third parties.'
+      },
+      privacyLi3: {
+        ar: 'يمكنكم طلب تعديل أو حذف بياناتكم في أي وقت عبر التواصل مع فرع حائل على 0532588669.',
+        en: 'You may request data access, correction, or deletion at any time by contacting 053 258 8669.'
+      }
+    };
+
+    // Application State
+    const state = {
+      lang: 'ar',
+      selectedCategory: 'all',
+      quickFilter: 'all',
+      searchQuery: '',
+      selectedPortions: {},
+      itemQuantities: {},
+      recentlyAddedId: null,
+      cart: [{ cartKey: 'mixed-grill:half', itemId: 'mixed-grill', portionId: 'half', quantity: 1 }],
+      orderMode: 'delivery',
+      deliveryAddress: '',
+      kitchenNotes: '',
+      currentUser: null,
+      isSignUpMode: false,
+      resAttempts: [],
+      loginAttempts: []
+    };
+
+    MENU_ITEMS.forEach((item) => {
+      state.selectedPortions[item.id] = item.portions[0].id;
+      state.itemQuantities[item.id] = 1;
+    });
+
+    const isRTL = () => state.lang === 'ar';
+
+    const sanitizeInput = (value, maxLength = 250) => {
+      if (typeof value !== 'string') return '';
+      return value.replace(/[<>]/g, '').replace(/javascript:/gi, '').trim().slice(0, maxLength);
+    };
+
+    const validateSaudiMobile = (phone) => /^(05|5|\+9665)[0-9]{8}$/.test(String(phone || '').replace(/[\s()-]/g, ''));
+
+    const formatSaudiMobile = (phone) => {
+      const cleaned = String(phone || '').replace(/[\s()-]/g, '');
+      if (cleaned.startsWith('+9665') && cleaned.length === 13) return `0${cleaned.slice(4)}`;
+      if (cleaned.startsWith('5') && cleaned.length === 9) return `0${cleaned}`;
+      return cleaned;
+    };
+
+    const showToast = (msgAr, msgEn) => {
+      const banner = document.getElementById('toastBanner');
+      const text = document.getElementById('toastText');
+      text.textContent = isRTL() ? msgAr : msgEn;
+      banner.classList.remove('hidden');
+      banner.classList.add('flex');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        banner.classList.add('hidden');
+        banner.classList.remove('flex');
+      }, 3200);
+    };
+
+    const updateRiyadhStatus = () => {
+      let isOpen = true;
+      try {
+        const now = new Date();
+        const parts = new Intl.DateTimeFormat('en-US', {
+          timeZone: 'Asia/Riyadh',
+          hour: '2-digit',
+          minute: '2-digit',
+          hour12: false
+        }).formatToParts(now);
+        const hour = parseInt(parts.find((p) => p.type === 'hour')?.value || '12', 10) % 24;
+        const minute = parseInt(parts.find((p) => p.type === 'minute')?.value || '0', 10);
+        const mins = hour * 60 + minute;
+        isOpen = mins >= 600 || mins <= 150;
+      } catch {
+        isOpen = true;
+      }
+
+      const text = isOpen
+        ? isRTL() ? 'مفتوح الآن • يغلق 2:30 ص' : 'Open Now • Closes 02:30 AM'
+        : isRTL() ? 'مغلق حالياً • يفتح 10:00 ص' : 'Closed Now • Opens 10:00 AM';
+
+      ['statusTextDesktop', 'statusTextMobile'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = text;
+      });
+
+      ['statusBadgeDesktop', 'statusBadgeMobile'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.className = el.className
+          .replace(/bg-\[#15803D\]\/10|text-\[#15803D\]|border-\[#15803D\]\/30|bg-\[#B91C1C\]\/10|text-\[#B91C1C\]|border-\[#B91C1C\]\/30/g, '')
+          .trim();
+        if (isOpen) {
+          el.classList.add('bg-[#15803D]/10', 'text-[#15803D]', 'border-[#15803D]/30');
+        } else {
+          el.classList.add('bg-[#B91C1C]/10', 'text-[#B91C1C]', 'border-[#B91C1C]/30');
+        }
+      });
+
+      ['statusDotDesktop', 'statusDotMobile'].forEach((id) => {
+        const dot = document.getElementById(id);
+        if (!dot) return;
+        dot.classList.remove('bg-[#15803D]', 'bg-[#B91C1C]');
+        dot.classList.add(isOpen ? 'bg-[#15803D]' : 'bg-[#B91C1C]');
+      });
+    };
+
+    const getCartDetails = () => {
+      let itemsSubtotal = 0;
+      let totalCount = 0;
+      const lines = state.cart
+        .map((entry) => {
+          const item = MENU_ITEMS.find((m) => m.id === entry.itemId);
+          if (!item) return null;
+          const portion = item.portions.find((p) => p.id === entry.portionId) || item.portions[0];
+          const lineTotal = portion.price * entry.quantity;
+          itemsSubtotal += lineTotal;
+          totalCount += entry.quantity;
+          return { ...entry, item, portion, lineTotal };
+        })
+        .filter(Boolean);
+
+      const includedVat = +(itemsSubtotal - itemsSubtotal / 1.15).toFixed(2);
+      return { lines, itemsSubtotal, includedVat, totalCount };
+    };
+
+    const buildWhatsAppUrl = () => {
+      const { lines, itemsSubtotal } = getCartDetails();
+      const cleanAddress = sanitizeInput(state.deliveryAddress, 250);
+      const modeLabel =
+        state.orderMode === 'delivery'
+          ? isRTL()
+            ? `توصيل للمنزل — العنوان: ${cleanAddress || 'يُحدد مع العميل'} (سعر التوصيل يحدد مع العامل)`
+            : `Home Delivery — Address: ${cleanAddress || 'To be confirmed with customer'} (Delivery fee determined with the staff)`
+          : isRTL()
+          ? 'استلام من الفرع (سفري)'
+          : 'Branch Takeaway';
+
+      const itemsText = lines
+        .map(
+          (l, idx) =>
+            `${idx + 1}. ${isRTL() ? l.item.name.ar : l.item.name.en} (${
+              isRTL() ? l.portion.label.ar : l.portion.label.en
+            }) × ${l.quantity} — ${l.lineTotal} ${isRTL() ? 'ر.س' : 'SAR'}`
+        )
+        .join('\n');
+
+      const cleanNotes = sanitizeInput(state.kitchenNotes, 250);
+      const header = isRTL()
+        ? '*طلب جديد — مشويات ريف القاهرة (حائل)*'
+        : '*New Order — Reef Al Qahira Grills (Hail)*';
+
+      const totalLine =
+        state.orderMode === 'delivery'
+          ? isRTL()
+            ? `الإجمالي: ${itemsSubtotal} ر.س (غير شامل سعر التوصيل)`
+            : `Total: ${itemsSubtotal} SAR (Excluding delivery fee)`
+          : isRTL()
+          ? `الإجمالي: ${itemsSubtotal} ر.س`
+          : `Total: ${itemsSubtotal} SAR`;
+
+      const body = [
+        header,
+        '----------------------',
+        `${isRTL() ? 'نوع الطلب:' : 'Order Type:'} ${modeLabel}`,
+        itemsText,
+        '----------------------',
+        totalLine,
+        cleanNotes ? `${isRTL() ? 'ملاحظات المطبخ:' : 'Kitchen Notes:'} ${cleanNotes}` : null
+      ]
+        .filter(Boolean)
+        .join('\n');
+
+      return `https://wa.me/${RESTAURANT_INFO.whatsappNumber}?text=${encodeURIComponent(body)}`;
+    };
+
+    const observeFadeElements = () => {
+      const items = document.querySelectorAll('.fade-item');
+      if (!items.length) return;
+      if (window.__fadeObserver) window.__fadeObserver.disconnect();
+
+      window.__fadeObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+            } else {
+              entry.target.classList.remove('is-visible');
+            }
+          });
+        },
+        { threshold: 0.08, rootMargin: '0px 0px -20px 0px' }
+      );
+
+      items.forEach((el) => window.__fadeObserver.observe(el));
+    };
+
+    const renderCategories = () => {
+      const bar = document.getElementById('categoryTabsBar');
+      bar.innerHTML = '';
+      CATEGORIES.forEach((cat) => {
+        const active = state.selectedCategory === cat.id;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = isRTL() ? cat.ar : cat.en;
+        btn.className = `px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap border transition-colors ${
+          active
+            ? 'bg-[#B91C1C] text-white border-[#B91C1C]'
+            : 'bg-white text-[#1E1A17] border-[#E2D9C8] hover:border-[#B91C1C]'
+        }`;
+        btn.addEventListener('click', () => {
+          state.selectedCategory = cat.id;
+          renderCategories();
+          renderMenu();
+        });
+        bar.appendChild(btn);
+      });
+    };
+
+    const renderMenu = () => {
+      const grid = document.getElementById('menuGrid');
+      const q = sanitizeInput(state.searchQuery, 60).toLowerCase();
+
+      const filtered = MENU_ITEMS.filter((item) => {
+        const matchesCat = state.selectedCategory === 'all' || item.category === state.selectedCategory;
+        const matchesQuick = state.quickFilter === 'all' || item.tags.includes(state.quickFilter);
+        const matchesSearch =
+          !q ||
+          item.name.ar.toLowerCase().includes(q) ||
+          item.name.en.toLowerCase().includes(q) ||
+          item.description.ar.toLowerCase().includes(q) ||
+          item.description.en.toLowerCase().includes(q);
+        return matchesCat && matchesQuick && matchesSearch;
+      });
+
+      grid.innerHTML = '';
+
+      if (!filtered.length) {
+        grid.innerHTML = `
+          <div class="col-span-full bg-white border border-[#E2D9C8] rounded-2xl p-10 text-center space-y-3">
+            <p class="text-sm font-bold text-[#57504A]">
+              ${isRTL() ? 'لا توجد أصناف مطابقة لبحثك حالياً.' : 'No dishes match your current search or filter.'}
+            </p>
+            <button type="button" id="resetFiltersBtn" class="px-4 py-2 rounded-xl bg-[#B91C1C] text-white text-xs font-bold">
+              ${isRTL() ? 'إعادة ضبط الفلاتر' : 'Reset Filters'}
+            </button>
+          </div>
+        `;
+        const resetBtn = document.getElementById('resetFiltersBtn');
+        if (resetBtn) {
+          resetBtn.addEventListener('click', () => {
+            state.searchQuery = '';
+            state.selectedCategory = 'all';
+            state.quickFilter = 'all';
+            document.getElementById('menuSearchInput').value = '';
+            renderCategories();
+            renderMenu();
+          });
+        }
+        return;
+      }
+      filtered.forEach((item, idx) => {
+        const activePortionId = state.selectedPortions[item.id] || item.portions[0].id;
+        const activePortion = item.portions.find((p) => p.id === activePortionId) || item.portions[0];
+        const qty = state.itemQuantities[item.id] || 1;
+        const addedRecently = state.recentlyAddedId === item.id;
+        const unitLabel = isRTL() ? 'ر.س' : 'SAR';
+
+        const card = document.createElement('article');
+        card.className =
+          'fade-item bg-white border border-[#E2D9C8] rounded-2xl overflow-hidden flex flex-col justify-between hover:border-[#1E1A17]/40 transition-colors';
+        card.style.transitionDelay = `${Math.min((idx % 3) * 80, 160)}ms`;
+
+        const badgeHtml = item.badge
+          ? `<span class="absolute top-3 start-3 px-2.5 py-1 rounded-full bg-[#1C1917] text-[#FAF6EE] text-[11px] font-bold">
+              ${isRTL() ? item.badge.ar : item.badge.en}
+            </span>`
+          : '';
+
+        const portionsHtml =
+          item.portions.length > 1
+            ? `<div class="pt-1 flex flex-wrap gap-1.5">
+                ${item.portions
+                  .map((port) => {
+                    const selected = port.id === activePortion.id;
+                    return `<button type="button" data-item-id="${item.id}" data-portion-id="${port.id}" class="portion-pill px-2.5 py-1 rounded-lg text-xs font-bold border tabular-nums transition-colors ${
+                      selected
+                        ? 'bg-[#1C1917] text-white border-[#1C1917]'
+                        : 'bg-[#FAF6EE] text-[#1E1A17] border-[#E2D9C8] hover:border-[#1C1917]'
+                    }">
+                      ${isRTL() ? port.label.ar : port.label.en} (${port.price} ${unitLabel})
+                    </button>`;
+                  })
+                  .join('')}
+              </div>`
+            : '';
+
+        card.innerHTML = `
+          <div>
+            <div class="relative">
+              <div class="relative w-full h-44 bg-[#F2EBD9] overflow-hidden">
+                <img
+                  src="${CHICKEN_DISH_IMAGE}"
+                  alt="${isRTL() ? item.name.ar : item.name.en}"
+                  loading="lazy"
+                  class="w-full h-full object-cover object-center block"
+                />
+              </div>
+              ${badgeHtml}
+            </div>
+            <div class="p-5 space-y-3">
+              <div class="flex items-start justify-between gap-2">
+                <h3 class="text-base sm:text-lg font-bold text-[#1E1A17]">
+                  ${isRTL() ? item.name.ar : item.name.en}
+                </h3>
+                <span class="text-base sm:text-lg font-extrabold text-[#B91C1C] tabular-nums shrink-0">
+                  ${activePortion.price} ${unitLabel}
+                </span>
+              </div>
+              <p class="text-xs text-[#57504A] leading-relaxed">
+                ${isRTL() ? item.description.ar : item.description.en}
+              </p>
+              ${portionsHtml}
+            </div>
+          </div>
+          <div class="px-5 pb-5 pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-t border-[#E2D9C8]/60">
+            <div class="inline-flex items-center justify-between sm:justify-start border border-[#E2D9C8] rounded-xl bg-[#FAF6EE] tabular-nums">
+              <button type="button" data-qty-delta="-1" data-item-id="${item.id}" class="qty-btn p-2.5 sm:p-2 text-[#1E1A17] hover:text-[#B91C1C]" aria-label="Decrease quantity">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                </svg>
+              </button>
+              <span class="px-3 sm:px-2.5 text-xs font-bold">${qty}</span>
+              <button type="button" data-qty-delta="1" data-item-id="${item.id}" class="qty-btn p-2.5 sm:p-2 text-[#1E1A17] hover:text-[#B91C1C]" aria-label="Increase quantity">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <line x1="12" y1="5" x2="12" y2="19" />
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                </svg>
+              </button>
+            </div>
+            <button type="button" data-add-id="${item.id}" class="add-cart-btn w-full sm:flex-1 py-3 sm:py-2.5 px-3 rounded-xl text-xs font-bold inline-flex items-center justify-center gap-1.5 transition-colors ${
+              addedRecently ? 'bg-[#15803D] text-white' : 'bg-[#B91C1C] hover:bg-[#991B1B] text-white'
+            }">
+              ${
+                addedRecently
+                  ? `<span>${isRTL() ? 'تمت الإضافة' : 'Added'}</span>`
+                  : `<span>${isRTL() ? 'أضف إلى السلة' : 'Add to Cart'}</span>`
+              }
+            </button>
+          </div>
+        `;
+
+        card.querySelectorAll('.portion-pill').forEach((pill) => {
+          pill.addEventListener('click', () => {
+            state.selectedPortions[pill.dataset.itemId] = pill.dataset.portionId;
+            renderMenu();
+          });
+        });
+
+        card.querySelectorAll('.qty-btn').forEach((qBtn) => {
+          qBtn.addEventListener('click', () => {
+            const id = qBtn.dataset.itemId;
+            const delta = parseInt(qBtn.dataset.qtyDelta, 10);
+            state.itemQuantities[id] = Math.max(1, Math.min(25, (state.itemQuantities[id] || 1) + delta));
+            renderMenu();
+          });
+        });
+
+        const addBtn = card.querySelector('.add-cart-btn');
+        addBtn.addEventListener('click', () => {
+          const portionId = state.selectedPortions[item.id] || item.portions[0].id;
+          const qtyToAdd = state.itemQuantities[item.id] || 1;
+          const cartKey = `${item.id}:${portionId}`;
+          const existing = state.cart.find((c) => c.cartKey === cartKey);
+          if (existing) {
+            existing.quantity += qtyToAdd;
+          } else {
+            state.cart.push({ cartKey, itemId: item.id, portionId, quantity: qtyToAdd });
+          }
+          state.recentlyAddedId = item.id;
+          renderCart();
+          renderMenu();
+          showToast(
+            `تمت إضافة "${item.name.ar}" إلى سلة الطلبات`,
+            `Added "${item.name.en}" to your order`
+          );
+          setTimeout(() => {
+            if (state.recentlyAddedId === item.id) {
+              state.recentlyAddedId = null;
+              renderMenu();
+            }
+          }, 1200);
+        });
+
+        grid.appendChild(card);
+      });
+
+      observeFadeElements();
+    };
+
+    const renderCart = () => {
+      const { lines, itemsSubtotal, includedVat, totalCount } = getCartDetails();
+      document.getElementById('cartCountBadge').textContent = totalCount;
+      document.getElementById('heroWhatsAppBtn').href = buildWhatsAppUrl();
+      document.getElementById('cartWhatsAppSubmitBtn').href = buildWhatsAppUrl();
+
+      const container = document.getElementById('cartItemsContainer');
+      const summarySection = document.getElementById('cartSummarySection');
+      const unitLabel = isRTL() ? 'ر.س' : 'SAR';
+
+      if (!lines.length) {
+        summarySection.classList.add('hidden');
+        container.innerHTML = `
+          <div class="bg-white border border-[#E2D9C8] rounded-xl p-8 text-center space-y-3">
+            <p class="text-sm font-bold text-[#57504A]">
+              ${isRTL() ? 'سلة الطلبات فارغة حالياً' : 'Your order cart is currently empty'}
+            </p>
+            <button type="button" id="emptyCartBrowseBtn" class="px-4 py-2 rounded-lg bg-[#B91C1C] text-white text-xs font-bold">
+              ${isRTL() ? 'تصفح المنيو' : 'Browse Menu'}
+            </button>
+          </div>
+        `;
+        const browseBtn = document.getElementById('emptyCartBrowseBtn');
+        if (browseBtn) browseBtn.addEventListener('click', closeCartDrawer);
+        return;
+      }
+
+      summarySection.classList.remove('hidden');
+      container.innerHTML = lines
+        .map(
+          (line) => `
+          <div class="bg-white border border-[#E2D9C8] rounded-xl p-3.5 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+              <img
+                src="${CHICKEN_DISH_IMAGE}"
+                alt="${isRTL() ? line.item.name.ar : line.item.name.en}"
+                class="w-12 h-12 shrink-0 rounded-lg object-cover border border-[#E2D9C8]"
+              />
+              <div class="space-y-1 min-w-0">
+                <div class="font-bold text-sm text-[#1E1A17] truncate">
+                  ${isRTL() ? line.item.name.ar : line.item.name.en}
+                </div>
+                <div class="text-xs text-[#57504A] tabular-nums">
+                  ${isRTL() ? line.portion.label.ar : line.portion.label.en} • ${line.portion.price} ${unitLabel}
+                </div>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-2 tabular-nums shrink-0">
+              <div class="inline-flex items-center border border-[#E2D9C8] rounded-lg bg-[#FAF6EE]">
+                <button type="button" data-cart-key="${line.cartKey}" data-delta="-1" class="cart-qty-btn p-1.5 text-[#1E1A17] hover:text-[#B91C1C]" aria-label="Decrease cart item quantity">
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <line x1="5" y1="12" x2="19" y2="12" />
+                  </svg>
+                </button>
+                <span class="px-2 text-xs font-bold">${line.quantity}</span>
+                <button type="button" data-cart-key="${line.cartKey}" data-delta="1" class="cart-qty-btn p-1.5 text-[#1E1A17] hover:text-[#B91C1C]" aria-label="Increase cart item quantity">
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <line x1="12" y1="5" x2="12" y2="19" />
+                    <line x1="5" y1="12" x2="19" y2="12" />
+                  </svg>
+                </button>
+              </div>
+              <span class="text-sm font-extrabold text-[#B91C1C] min-w-[3.5rem] text-end">
+                ${line.lineTotal} ${unitLabel}
+              </span>
+            </div>
+          </div>
+        `
+        )
+        .join('');
+
+      container.querySelectorAll('.cart-qty-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const key = btn.dataset.cartKey;
+          const delta = parseInt(btn.dataset.delta, 10);
+          state.cart = state.cart
+            .map((c) => (c.cartKey === key ? { ...c, quantity: c.quantity + delta } : c))
+            .filter((c) => c.quantity > 0);
+          renderCart();
+        });
+      });
+
+      document.getElementById('cartVatValue').textContent = `${includedVat} ${unitLabel}`;
+      document.getElementById('cartTotalValue').textContent = `${itemsSubtotal} ${unitLabel}`;
+      const deliveryNote = document.getElementById('cartDeliveryNote');
+      if (state.orderMode === 'delivery') {
+        deliveryNote.classList.remove('hidden');
+        deliveryNote.textContent = isRTL() ? '(غير شامل سعر التوصيل)' : '(Excluding delivery fee)';
+      } else {
+        deliveryNote.classList.add('hidden');
+      }
+
+      const addrBox = document.getElementById('deliveryAddressBox');
+      if (state.orderMode === 'delivery') {
+        addrBox.classList.remove('hidden');
+      } else {
+        addrBox.classList.add('hidden');
+      }
+
+      document.querySelectorAll('.order-mode-btn').forEach((mBtn) => {
+        const active = mBtn.dataset.mode === state.orderMode;
+        mBtn.className = `order-mode-btn py-2 px-2 rounded-lg text-xs font-bold border transition-colors ${
+          active ? 'bg-[#1C1917] text-white border-[#1C1917]' : 'bg-white text-[#1E1A17] border-[#E2D9C8]'
+        }`;
+      });
+    };
+
+    const renderAuthBody = () => {
+      const body = document.getElementById('authModalBody');
+      const title = document.getElementById('authModalTitle');
+
+      if (state.currentUser) {
+        title.textContent = isRTL() ? 'حسابي وطلباتي' : 'My Account & Orders';
+        const unitLabel = isRTL() ? 'ر.س' : 'SAR';
+        body.innerHTML = `
+          <div class="space-y-5">
+            <div class="p-5 rounded-xl bg-[#1C1917] text-[#FAF6EE]">
+              <div class="text-xs text-[#D97706] font-bold">
+                ${isRTL() ? 'حساب مشويات ريف القاهرة' : 'Reef Al Qahira Account'}
+              </div>
+              <div class="text-lg font-bold mt-0.5">${state.currentUser.name}</div>
+              <div class="text-xs text-[#E2D9C8]/75">${state.currentUser.identifier}</div>
+            </div>
+
+            <div class="space-y-2">
+              <div class="text-xs font-bold text-[#1E1A17]">
+                ${isRTL() ? 'عناويني المحفوظة في حائل:' : 'Saved Hail Addresses:'}
+              </div>
+              <div class="space-y-2">
+                ${state.currentUser.addresses
+                  .map(
+                    (addr) => `
+                    <div class="p-3 rounded-lg border border-[#E2D9C8] bg-[#FAF6EE] flex items-center justify-between text-xs">
+                      <div>
+                        <div class="font-bold text-[#1E1A17]">${isRTL() ? addr.labelAr : addr.labelEn}</div>
+                        <div class="text-[#57504A]">${isRTL() ? addr.detailsAr : addr.detailsEn}</div>
+                      </div>
+                      <button type="button" data-use-addr="${isRTL() ? addr.detailsAr : addr.detailsEn}" class="use-addr-btn text-[#B91C1C] font-bold underline">
+                        ${isRTL() ? 'توصيل هنا' : 'Use'}
+                      </button>
+                    </div>
+                  `
+                  )
+                  .join('')}
+              </div>
+            </div>
+
+            <div class="space-y-2">
+              <div class="text-xs font-bold text-[#1E1A17]">
+                ${isRTL() ? 'الطلبات السابقة:' : 'Past Orders:'}
+              </div>
+              <div class="space-y-2">
+                ${state.currentUser.pastOrders
+                  .map(
+                    (ord, idx) => `
+                    <div class="p-3 rounded-lg border border-[#E2D9C8] bg-white flex items-center justify-between gap-3 text-xs tabular-nums">
+                      <div class="flex items-center gap-3 min-w-0">
+                        <img
+                          src="${CHICKEN_DISH_IMAGE}"
+                          alt="${ord.id}"
+                          class="w-11 h-11 shrink-0 rounded-lg object-cover border border-[#E2D9C8]"
+                        />
+                        <div class="truncate">
+                          <span class="font-bold text-[#1E1A17]">${ord.id}</span> •
+                          <span class="text-[#57504A]">${ord.date}</span> •
+                          <span class="font-bold text-[#B91C1C]">${ord.total} ${unitLabel}</span>
+                        </div>
+                      </div>
+                      <button type="button" data-reorder-idx="${idx}" class="reorder-btn px-2.5 py-1 rounded bg-[#1C1917] text-white font-bold shrink-0">
+                        ${isRTL() ? 'إعادة الطلب' : 'Re-Order'}
+                      </button>
+                    </div>
+                  `
+                  )
+                  .join('')}
+              </div>
+            </div>
+
+            <button type="button" id="signOutBtn" class="w-full py-2.5 rounded-xl border border-[#E2D9C8] text-xs font-bold text-[#57504A] hover:text-[#B91C1C]">
+              ${isRTL() ? 'تسجيل الخروج' : 'Sign Out'}
+            </button>
+          </div>
+        `;
+
+        body.querySelectorAll('.use-addr-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.orderMode = 'delivery';
+            state.deliveryAddress = btn.dataset.useAddr;
+            document.getElementById('deliveryAddressInput').value = state.deliveryAddress;
+            document.getElementById('authModal').classList.add('hidden');
+            document.getElementById('authModal').classList.remove('flex');
+            renderCart();
+            openCartDrawer();
+          });
+        });
+
+        body.querySelectorAll('.reorder-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const ord = state.currentUser.pastOrders[parseInt(btn.dataset.reorderIdx, 10)];
+            if (ord) {
+              state.cart = ord.items.map((i) => ({ ...i }));
+              document.getElementById('authModal').classList.add('hidden');
+              document.getElementById('authModal').classList.remove('flex');
+              renderCart();
+              openCartDrawer();
+              showToast('تمت إضافة طلبك السابق إلى السلة', 'Previous order items loaded into cart');
+            }
+          });
+        });
+
+        document.getElementById('signOutBtn').addEventListener('click', () => {
+          state.currentUser = null;
+          document.getElementById('accountBtnLabel').textContent = isRTL() ? 'حسابي' : 'Account';
+          renderAuthBody();
+        });
+        return;
+      }
+
+      title.textContent = isRTL() ? 'تسجيل الدخول / إنشاء حساب' : 'Sign In / Create Account';
+      body.innerHTML = `
+        <form id="emailAuthForm" class="space-y-4">
+          <div id="authErrorBox" class="hidden p-3 rounded-lg bg-[#B91C1C]/10 border border-[#B91C1C]/30 text-xs font-bold text-[#B91C1C]"></div>
+          <div>
+            <label class="block text-xs font-bold mb-1">
+              ${isRTL() ? 'البريد الإلكتروني' : 'Email Address'}
+            </label>
+            <input type="email" id="authEmailInput" dir="ltr" required placeholder="guest@example.com" class="w-full px-3.5 py-2.5 rounded-lg bg-[#FAF6EE] border border-[#E2D9C8] text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1">
+              ${isRTL() ? 'كلمة المرور' : 'Password'}
+            </label>
+            <input type="password" id="authPasswordInput" dir="ltr" required class="w-full px-3.5 py-2.5 rounded-lg bg-[#FAF6EE] border border-[#E2D9C8] text-sm" />
+            ${
+              state.isSignUpMode
+                ? `<p class="mt-1.5 text-[11px] text-[#57504A]">${
+                    isRTL()
+                      ? '10 أحرف على الأقل تشمل حرفاً كبيراً وصغيراً ورقماً ورمزاً.'
+                      : 'Min 10 chars with uppercase, lowercase, number, and symbol.'
+                  }</p>`
+                : ''
+            }
+          </div>
+          <button type="submit" class="w-full py-3 rounded-xl bg-[#B91C1C] hover:bg-[#991B1B] text-white font-bold text-sm">
+            ${
+              state.isSignUpMode
+                ? isRTL() ? 'إنشاء حساب جديد' : 'Create Account'
+                : isRTL() ? 'تسجيل الدخول' : 'Sign In'
+            }
+          </button>
+          <div class="text-center">
+            <button type="button" id="toggleSignUpBtn" class="text-xs font-bold text-[#57504A] hover:text-[#B91C1C] underline">
+              ${
+                state.isSignUpMode
+                  ? isRTL() ? 'لديك حساب بالفعل؟ سجل الدخول' : 'Already have an account? Sign In'
+                  : isRTL() ? 'مستخدم جديد؟ أنشئ حساباً جديداً' : 'New guest? Create a new account'
+              }
+            </button>
+          </div>
+        </form>
+      `;
+
+      document.getElementById('toggleSignUpBtn').addEventListener('click', () => {
+        state.isSignUpMode = !state.isSignUpMode;
+        renderAuthBody();
+      });
+
+      document.getElementById('emailAuthForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const errBox = document.getElementById('authErrorBox');
+        errBox.classList.add('hidden');
+
+        const now = Date.now();
+        const recent = state.loginAttempts.filter((t) => now - t < 15 * 60 * 1000);
+        if (recent.length >= 5) {
+          errBox.textContent = isRTL()
+            ? 'تم حظر المحاولات مؤقتاً لحماية حسابك (الحد الأقصى 5 محاولات كل 15 دقيقة).'
+            : 'Too many attempts. Account sign-in is temporarily locked for 15 minutes.';
+          errBox.classList.remove('hidden');
+          return;
+        }
+        state.loginAttempts = [...recent, now];
+
+        const cleanEmail = sanitizeInput(document.getElementById('authEmailInput').value, 100);
+        const pw = document.getElementById('authPasswordInput').value;
+
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) {
+          errBox.textContent = isRTL() ? 'يرجى إدخال بريد إلكتروني صحيح.' : 'Please enter a valid email address.';
+          errBox.classList.remove('hidden');
+          return;
+        }
+
+        if (state.isSignUpMode) {
+          const strong =
+            pw.length >= 10 &&
+            /[A-Z]/.test(pw) &&
+            /[a-z]/.test(pw) &&
+            /[0-9]/.test(pw) &&
+            /[^A-Za-z0-9]/.test(pw);
+          if (!strong) {
+            errBox.textContent = isRTL()
+              ? 'كلمة المرور يجب أن تتكون من 10 أحرف على الأقل وتشمل حرفاً كبيراً وصغيراً ورقماً ورمزاً.'
+              : 'Password must be at least 10 characters with uppercase, lowercase, number, and symbol.';
+            errBox.classList.remove('hidden');
+            return;
+          }
+        } else if (pw.length < 6) {
+          errBox.textContent = isRTL() ? 'يرجى إدخال كلمة المرور.' : 'Please enter your password.';
+          errBox.classList.remove('hidden');
+          return;
+        }
+
+        state.currentUser = {
+          name: isRTL() ? 'أحمد الشمري' : 'Ahmed Al-Shammari',
+          identifier: cleanEmail,
+          addresses: [
+            {
+              id: 'addr-1',
+              labelAr: 'المنزل — حي العزيزية',
+              labelEn: 'Home — Al Aziziyah',
+              detailsAr: 'حي العزيزية، بالقرب من طريق الملك خالد، حائل',
+              detailsEn: 'Al Aziziyah District, near King Khalid Rd, Hail'
+            },
+            {
+              id: 'addr-2',
+              labelAr: 'الاستراحة — حي عقدة',
+              labelEn: 'Estiraha — Oqdah',
+              detailsAr: 'طريق عقدة السياحي، حائل',
+              detailsEn: 'Oqdah Tourist Road, Hail'
+            }
+          ],
+          pastOrders: [
+            {
+              id: '#RQ-1842',
+              date: '2026-12-08',
+              total: 125,
+              items: [{ cartKey: 'mixed-grill:full', itemId: 'mixed-grill', portionId: 'full', quantity: 1 }]
+            },
+            {
+              id: '#RQ-1790',
+              date: '2026-11-29',
+              total: 90,
+              items: [
+                { cartKey: 'stuffed-pigeon:pair', itemId: 'stuffed-pigeon', portionId: 'pair', quantity: 1 },
+                { cartKey: 'bechamel-pasta:tagine', itemId: 'bechamel-pasta', portionId: 'tagine', quantity: 1 }
+              ]
+            }
+          ]
+        };
+
+        document.getElementById('accountBtnLabel').textContent = state.currentUser.name;
+        renderAuthBody();
+        showToast('مرحباً بك في مشويات ريف القاهرة!', 'Welcome to Reef Al Qahira Grills!');
+      });
+    };
+
+    const applyLanguage = () => {
+      const rtl = isRTL();
+      document.documentElement.dir = rtl ? 'rtl' : 'ltr';
+      document.documentElement.lang = state.lang;
+      document.getElementById('langToggleLabel').textContent = rtl ? 'EN' : 'عربي';
+
+      document.getElementById('brandName').textContent = rtl ? RESTAURANT_INFO.name.ar : RESTAURANT_INFO.name.en;
+      document.getElementById('brandSlogan').textContent = rtl ? RESTAURANT_INFO.slogan.ar : RESTAURANT_INFO.slogan.en;
+      document.getElementById('heroTitle').firstChild.textContent = rtl ? RESTAURANT_INFO.name.ar : RESTAURANT_INFO.name.en;
+      document.getElementById('heroSlogan').textContent = rtl ? RESTAURANT_INFO.slogan.ar : RESTAURANT_INFO.slogan.en;
+      document.getElementById('heroSubSlogan').textContent = rtl ? RESTAURANT_INFO.subSlogan.ar : RESTAURANT_INFO.subSlogan.en;
+      document.getElementById('heroHoursText').textContent = rtl ? RESTAURANT_INFO.hours.ar : RESTAURANT_INFO.hours.en;
+      document.getElementById('addressText').textContent = rtl ? RESTAURANT_INFO.address.ar : RESTAURANT_INFO.address.en;
+      document.getElementById('locHoursText').textContent = rtl ? RESTAURANT_INFO.hours.ar : RESTAURANT_INFO.hours.en;
+      document.getElementById('footerBrandName').textContent = rtl ? RESTAURANT_INFO.name.ar : RESTAURANT_INFO.name.en;
+      document.getElementById('footerBrandSlogan').textContent = rtl ? RESTAURANT_INFO.slogan.ar : RESTAURANT_INFO.slogan.en;
+
+      if (!state.currentUser) {
+        document.getElementById('accountBtnLabel').textContent = rtl ? 'حسابي' : 'Account';
+      }
+
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.dataset.i18n;
+        if (I18N[key]) {
+          el.textContent = rtl ? I18N[key].ar : I18N[key].en;
+        }
+      });
+
+      document.getElementById('menuSearchInput').placeholder = rtl
+        ? 'ابحث عن مشكل مشويات، كفتة، حمام محشي، طواجن، كشري...'
+        : 'Search mixed grill, kofta, stuffed pigeon, tagines, koshary...';
+
+      document.getElementById('deliveryAddressInput').placeholder = rtl
+        ? 'مثال: حي العزيزية، شارع كذا، رقم المنزل / الدور'
+        : 'e.g. Al Aziziyah, street name, building / floor';
+
+      document.getElementById('kitchenNotesInput').placeholder = rtl
+        ? 'مثال: زيادة طحينة، بدون بصل، تسوية كاملة'
+        : 'e.g. Extra tahini, no onions, well done';
+
+      updateRiyadhStatus();
+      renderCategories();
+      renderMenu();
+      renderCart();
+      renderAuthBody();
+    };
+
+    const openCartDrawer = () => {
+      renderCart();
+      const drawer = document.getElementById('cartDrawer');
+      drawer.classList.remove('hidden');
+      drawer.classList.add('flex');
+    };
+
+    const closeCartDrawer = () => {
+      const drawer = document.getElementById('cartDrawer');
+      drawer.classList.add('hidden');
+      drawer.classList.remove('flex');
+    };
+
+    // Initialize Event Listeners
+    document.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('heroDishImage').src = CHICKEN_DISH_IMAGE;
+      document.getElementById('resDate').value = new Date().toISOString().split('T')[0];
+
+      document.getElementById('langToggleBtn').addEventListener('click', () => {
+        state.lang = isRTL() ? 'en' : 'ar';
+        applyLanguage();
+      });
+
+      document.getElementById('openCartBtn').addEventListener('click', openCartDrawer);
+      document.getElementById('closeCartBtn').addEventListener('click', closeCartDrawer);
+
+      document.querySelectorAll('.order-mode-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.orderMode = btn.dataset.mode;
+          renderCart();
+        });
+      });
+
+      document.getElementById('deliveryAddressInput').addEventListener('input', (e) => {
+        state.deliveryAddress = e.target.value;
+        document.getElementById('heroWhatsAppBtn').href = buildWhatsAppUrl();
+        document.getElementById('cartWhatsAppSubmitBtn').href = buildWhatsAppUrl();
+      });
+
+      document.getElementById('kitchenNotesInput').addEventListener('input', (e) => {
+        state.kitchenNotes = e.target.value;
+        document.getElementById('heroWhatsAppBtn').href = buildWhatsAppUrl();
+        document.getElementById('cartWhatsAppSubmitBtn').href = buildWhatsAppUrl();
+      });
+
+      document.getElementById('menuSearchInput').addEventListener('input', (e) => {
+        state.searchQuery = e.target.value;
+        renderMenu();
+      });
+
+      document.querySelectorAll('.qfilter-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.quickFilter = btn.dataset.qfilter;
+          document.querySelectorAll('.qfilter-btn').forEach((b) => {
+            const active = b.dataset.qfilter === state.quickFilter;
+            b.className = `qfilter-btn px-3 py-2 rounded-xl border transition-colors ${
+              active
+                ? 'bg-[#1C1917] text-white border-[#1C1917]'
+                : 'bg-[#FAF6EE] text-[#1E1A17] border-[#E2D9C8] hover:border-[#1E1A17]'
+            }`;
+          });
+          renderMenu();
+        });
+      });
+
+      // Reservation Modal
+      const openReservationModal = () => {
+        document.getElementById('resErrorBox').classList.add('hidden');
+        document.getElementById('resConfirmedBox').classList.add('hidden');
+        document.getElementById('reservationForm').classList.remove('hidden');
+        const modal = document.getElementById('reservationModal');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      };
+
+      document.getElementById('openReservationBtn').addEventListener('click', openReservationModal);
+      document.getElementById('heroBookBtn').addEventListener('click', openReservationModal);
+      document.getElementById('closeResBtn').addEventListener('click', () => {
+        const modal = document.getElementById('reservationModal');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      });
+
+      document.getElementById('reservationForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const errBox = document.getElementById('resErrorBox');
+        errBox.classList.add('hidden');
+
+        const now = Date.now();
+        const recent = state.resAttempts.filter((t) => now - t < 10 * 60 * 1000);
+        if (recent.length >= 3) {
+          errBox.textContent = isRTL()
+            ? 'تم تجاوز الحد المسموح لطلبات الحجز. يرجى المحاولة بعد 10 دقائق أو الاتصال على 0532588669.'
+            : 'Too many reservation attempts. Please wait 10 minutes or call 053 258 8669.';
+          errBox.classList.remove('hidden');
+          return;
+        }
+
+        const cleanName = sanitizeInput(document.getElementById('resName').value, 60);
+        const rawPhone = document.getElementById('resPhone').value;
+        if (cleanName.length < 2) {
+          errBox.textContent = isRTL() ? 'يرجى إدخال الاسم الكريم.' : 'Please enter your full name.';
+          errBox.classList.remove('hidden');
+          return;
+        }
+        if (!validateSaudiMobile(rawPhone)) {
+          errBox.textContent = isRTL()
+            ? 'يرجى إدخال رقم جوال سعودي صحيح (مثال: 0532588669).'
+            : 'Please enter a valid Saudi mobile number (e.g. 0532588669).';
+          errBox.classList.remove('hidden');
+          return;
+        }
+
+        state.resAttempts = [...recent, now];
+        const ref = `TBL-${Math.floor(1000 + Math.random() * 9000)}`;
+        const dateVal = document.getElementById('resDate').value;
+        const timeVal = document.getElementById('resTime').value;
+        const guestsVal = document.getElementById('resGuests').value;
+        const formattedPhone = formatSaudiMobile(rawPhone);
+
+        const waMsg = `تأكيد حجز طاولة رقم ${ref} باسم ${cleanName} بتاريخ ${dateVal} الساعة ${timeVal} لعدد ${guestsVal} ضيوف.`;
+        const confirmedBox = document.getElementById('resConfirmedBox');
+        confirmedBox.innerHTML = `
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-[#15803D]">${isRTL() ? 'تم تأكيد حجز الطاولة' : 'Reservation Confirmed'}</span>
+            <span class="tabular-nums text-xs font-extrabold bg-[#1C1917] text-white px-2.5 py-1 rounded">${ref}</span>
+          </div>
+          <div class="text-xs sm:text-sm text-[#1E1A17] space-y-1 tabular-nums">
+            <div><strong>${isRTL() ? 'الاسم:' : 'Guest:'}</strong> ${cleanName}</div>
+            <div><strong>${isRTL() ? 'الجوال:' : 'Mobile:'}</strong> <span dir="ltr">${formattedPhone}</span></div>
+            <div><strong>${isRTL() ? 'الموعد:' : 'Date & Time:'}</strong> ${dateVal} • ${timeVal}</div>
+            <div><strong>${isRTL() ? 'عدد الضيوف:' : 'Guests:'}</strong> ${guestsVal}</div>
+          </div>
+          <div class="pt-2 flex flex-wrap gap-2">
+            <a href="https://wa.me/${RESTAURANT_INFO.whatsappNumber}?text=${encodeURIComponent(waMsg)}" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-lg bg-[#15803D] text-white text-xs font-bold inline-flex items-center gap-1.5">
+              ${isRTL() ? 'إرسال تذكير واتساب' : 'Send WhatsApp Reminder'}
+            </a>
+            <button type="button" id="newResBtn" class="px-4 py-2 rounded-lg border border-[#E2D9C8] text-xs font-bold text-[#1E1A17]">
+              ${isRTL() ? 'حجز جديد' : 'New Reservation'}
+            </button>
+          </div>
+        `;
+        document.getElementById('reservationForm').classList.add('hidden');
+        confirmedBox.classList.remove('hidden');
+
+        document.getElementById('newResBtn').addEventListener('click', () => {
+          confirmedBox.classList.add('hidden');
+          document.getElementById('reservationForm').classList.remove('hidden');
+        });
+      });
+
+      // Auth Modal
+      document.getElementById('openAuthBtn').addEventListener('click', () => {
+        renderAuthBody();
+        const modal = document.getElementById('authModal');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      });
+
+      document.getElementById('closeAuthBtn').addEventListener('click', () => {
+        const modal = document.getElementById('authModal');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      });
+
+      // Privacy Modal
+      document.getElementById('openPrivacyBtn').addEventListener('click', () => {
+        const modal = document.getElementById('privacyModal');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      });
+
+      document.getElementById('closePrivacyBtn').addEventListener('click', () => {
+        const modal = document.getElementById('privacyModal');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      });
+
+      // Banquet Form
+      document.getElementById('banquetForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const errEl = document.getElementById('banquetError');
+        errEl.classList.add('hidden');
+
+        const cleanName = sanitizeInput(document.getElementById('banquetName').value, 60);
+        const cleanPhone = sanitizeInput(document.getElementById('banquetPhone').value, 20);
+        const guests = document.getElementById('banquetGuests').value;
+        const evDate = document.getElementById('banquetDate').value;
+        const details = sanitizeInput(document.getElementById('banquetDetails').value, 250);
+
+        if (cleanName.length < 2) {
+          errEl.textContent = isRTL() ? 'يرجى كتابة الاسم.' : 'Please enter your name.';
+          errEl.classList.remove('hidden');
+          return;
+        }
+        if (!validateSaudiMobile(cleanPhone)) {
+          errEl.textContent = isRTL() ? 'يرجى إدخال رقم جوال سعودي صحيح.' : 'Please enter a valid Saudi mobile.';
+          errEl.classList.remove('hidden');
+          return;
+        }
+
+        const msg = `طلب وليمة / مناسبة: الاسم ${cleanName}، الجوال ${cleanPhone}، عدد الضيوف ${guests}، التاريخ ${
+          evDate || 'غير محدد'
+        }، التفاصيل: ${details}`;
+        document.getElementById('banquetWhatsAppBtn').href = `https://wa.me/${
+          RESTAURANT_INFO.whatsappNumber
+        }?text=${encodeURIComponent(msg)}`;
+        document.getElementById('banquetForm').classList.add('hidden');
+        document.getElementById('banquetSuccessBox').classList.remove('hidden');
+      });
+
+      document.getElementById('banquetResetBtn').addEventListener('click', () => {
+        document.getElementById('banquetSuccessBox').classList.add('hidden');
+        document.getElementById('banquetForm').classList.remove('hidden');
+      });
+
+      updateRiyadhStatus();
+      setInterval(updateRiyadhStatus, 60000);
+      applyLanguage();
+      observeFadeElements();
+    });
+  </script>
+</body>
+</html>
